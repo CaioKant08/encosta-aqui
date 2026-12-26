@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termos de compra | Encosta Aqui</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="criar.css">
+</head>
+<body>
+<main class="folha-texto">
+  <a class="marca" href="index.html" aria-label="Encosta Aqui, voltar ao site"></a>
+  <h1>Termos de compra</h1>
+  <p class="atualizado">Atualizado em 24 de dezembro de 2026.</p>
+  <h2>O que você compra</h2>
+  <p>Um cartão impresso, com aproximação e QR code, e um site feito com a história e as fotos que você mandar.</p>
+  <h2>Preço e pagamento</h2>
+  <p>O presente custa <b data-preco="inteiro"></b>, mais o frete, que depende do CEP. Você paga <b data-preco="metade"></b> no Pix ao pedir e <b data-preco="resto"></b> depois de ver a prévia.</p>
+  <h2>Prévia e ajustes</h2>
+  <p>A prévia chega pelo WhatsApp em até 3 dias úteis. O preço inclui uma rodada de ajustes. O cartão só é impresso depois da outra metade.</p>
+  <h2>Prazo</h2>
+  <p>Peça com pelo menos 15 dias de antecedência. Se faltar menos, confirme com a gente antes de pagar.</p>
+  <h2>Tempo no ar</h2>
+  <p>O site fica no ar por 6 meses. Depois disso ele sai do ar e o cartão deixa de abrir a página.</p>
+  <h2>Se você se arrepender</h2>
+  <p>Você tem 7 dias, contados do dia em que recebeu o cartão, para desistir. Devolvemos tudo o que você pagou, com o frete, em até 7 dias.</p>
+  <h2>O que você manda</h2>
+  <p>Mande só fotos, áudios e textos que você pode usar. Se aparecer outra pessoa, confirme que ela não se importa.</p>
+
+  <h2>Quem responde</h2>
+  <p>Encosta Aqui<span id="quem"></span>. Dúvida ou pedido, <a data-vai="whatsapp" data-some href="teste.html?de=whatsapp">chama no WhatsApp</a>.</p>
+</main>
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script>
+if (CONFIG.responsavel) quem.textContent = ', de ' + CONFIG.responsavel;
+else if (CONFIG.rascunho) quem.innerHTML = ' <span class="marcacao">Nome e CPF ou CNPJ</span>';
+</script>
+</body>
+</html>

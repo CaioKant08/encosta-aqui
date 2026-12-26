@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bfe3f5">
+<title>Pra Bia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bfe3f5'/%3E%3Cpath d='M0 13h32v7H0z' fill='%23e4352b'/%3E%3Ccircle cx='16' cy='16.5' r='6' fill='%23a81f22'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/ericaone.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/resto.css">
+</head>
+<body class="fechado">
+
+<!-- CAPA: o embrulho -->
+<div id="capa" role="dialog" aria-label="Presente embrulhado">
+  <div class="papel papel-cima">
+    <p class="capa-pra" id="capa-pra"></p>
+    <p class="capa-nome" id="capa-nome"></p>
+    <p class="capa-de" id="capa-de"></p>
+  </div>
+  <div class="papel papel-baixo">
+    <button type="button" id="capa-abrir"><strong>Puxa a fita</strong><span>com som é melhor</span></button>
+  </div>
+  <svg id="capa-fita" aria-hidden="true">
+    <g id="capa-faixa"></g>
+    <g id="capa-ponta-a"></g>
+    <g id="capa-ponta-b"></g>
+    <g id="laco">
+      <g id="alca-e">
+        <path class="f-frente" d="M4-4C-26-58-104-88-126-46C-146-6-96 26-52 22C-26 19-8 12 4 4Z"/>
+        <path class="f-verso" d="M-30-9C-54-42-98-60-110-37C-120-14-86 6-58 4C-46 3-36-2-30-9Z"/>
+        <path class="f-vinco" d="M-8-8C-20-22-34-36-50-46M-10 6C-26 10-40 11-58 11"/>
+      </g>
+      <g id="alca-d">
+        <path class="f-frente" d="M-4-4C24-64 98-96 124-54C146-16 100 22 54 22C28 21 8 12-4 4Z"/>
+        <path class="f-verso" d="M30-9C52-46 94-66 108-44C119-20 88 3 60 4C46 4 36-2 30-9Z"/>
+        <path class="f-vinco" d="M8-8C18-24 32-40 48-51M10 6C26 10 42 11 60 10"/>
+      </g>
+      <g id="no">
+        <path class="f-frente" d="M-20-17C-10-24 12-24 21-16C26-6 25 10 20 19C8 25-12 25-21 17C-26 6-25-8-20-17Z"/>
+        <path class="f-vinco" d="M-11-15C-14-4-13 8-10 17M4-18C1-6 2 8 5 20"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- O céu do contador fica parado atrás da página inteira -->
+<div id="ceu" aria-hidden="true"><div id="estrelas"></div></div>
+
+<main id="site">
+  <section id="varal" aria-labelledby="varal-titulo">
+    <h1 id="varal-titulo"></h1>
+    <svg id="varal-fita" aria-hidden="true"></svg>
+    <div id="trilho" tabindex="-1"></div>
+    <p id="varal-pe"><span id="varal-dica">Arrasta pro lado. Toca numa foto pra ler atrás.</span><b id="varal-conta" aria-live="polite"></b></p>
+  </section>
+
+  <section id="manias" aria-labelledby="manias-titulo">
+    <h2 id="manias-titulo"></h2>
+    <p id="manias-dica"></p>
+    <div id="manias-palco">
+      <div id="manias-foto"></div>
+      <svg id="manias-fita" aria-hidden="true"></svg>
+      <div id="manias-pontos"></div>
+      <svg id="manias-fio" aria-hidden="true"><path class="aro"/><path/></svg>
+      <div id="manias-etiqueta" role="status"><p></p></div>
+    </div>
+  </section>
+
+  <section id="musica-parte" aria-labelledby="musica-titulo">
+    <h2 id="musica-titulo"></h2>
+    <p id="musica-frase"></p>
+    <div id="onda">
+      <svg id="onda-fita" aria-hidden="true"></svg>
+      <div id="onda-pino" role="slider" tabindex="0" aria-label="Ponto da música" aria-valuemin="0"><i class="pregador"></i></div>
+    </div>
+    <p id="onda-pe"><span id="onda-dica"></span><b id="onda-tempo" aria-hidden="true"></b></p>
+  </section>
+
+  <div id="passagem" aria-hidden="true"></div>
+
+  <section id="contador" aria-labelledby="contador-titulo">
+    <h2 id="contador-titulo">Desde que a gente se conheceu</h2>
+    <div id="arco">
+    <div id="roda" aria-hidden="true">
+      <div id="sol"><i></i></div>
+      <div id="lua"><svg viewBox="-34 -34 68 68"><circle r="32" class="lua-sombra"/><path id="lua-luz"/><g class="lua-crateras"><circle cx="-9" cy="-10" r="6"/><circle cx="11" cy="4" r="4"/><circle cx="-5" cy="13" r="3.5"/></g></svg></div>
+    </div>
+    <button type="button" id="conta">
+      <b id="conta-numero">0</b>
+      <span id="conta-unidade"></span>
+      <small id="conta-trocar">toca pra mudar a conta</small>
+    </button>
+    </div>
+    <div id="morro">
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C70 8 140 2 210 6C290 10 350 20 400 14V41H0Z"/></svg>
+      <div class="chao">
+        <div id="relogio"><p><b id="r-h">00</b>horas</p><p><b id="r-m">00</b>minutos</p><p><b id="r-s">00</b>segundos</p></div>
+        <p id="desde" aria-live="polite"></p>
+        <button type="button" id="girar">Girar o céu até o primeiro dia</button>
+        <p id="girar-dica">ou arrasta o céu com o dedo</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" aria-labelledby="quiz-titulo">
+    <h2 id="quiz-titulo"></h2>
+    <svg id="quiz-fita" aria-hidden="true"></svg>
+    <div id="quiz-perguntas"></div>
+  </section>
+
+  <section id="carta" aria-labelledby="carta-para">
+    <div id="carta-folha">
+      <div class="carta-cima"><h2 id="carta-para" tabindex="-1"></h2></div>
+      <div class="carta-baixo"><div class="carta-dentro"></div><i class="carta-costas"></i></div>
+    </div>
+    <svg id="carta-fita" aria-hidden="true"><g class="faixa"></g></svg>
+    <div id="carta-cortes" aria-hidden="true"><i></i><i></i></div>
+  </section>
+
+  <section id="final" aria-labelledby="final-frase">
+    <div id="final-tela">
+      <div class="papel papel-cima"><h2 id="final-frase"></h2><p id="final-assina"></p></div>
+      <div class="papel papel-baixo">
+        <div id="final-pe">
+          <p id="final-botoes"><button type="button" id="de-novo">Ver de novo</button></p>
+        </div>
+      </div>
+      <svg id="final-fita" aria-hidden="true"><g class="faixa-e"></g><g class="faixa-d"></g><g class="ponta-a"></g><g class="ponta-b"></g></svg>
+    </div>
+  </section>
+
+  <svg id="fita-longa" aria-hidden="true"></svg>
+</main>
+
+<button type="button" id="som" aria-label="Pausar a música" hidden><i></i><i></i><i></i></button>
+<p id="som-aviso" role="status"></p>
+<audio id="musica" loop preload="none"></audio>
+
+<script src="js/conteudo.js"></script>
+<script src="js/base.js"></script>
+<script src="js/fita.js"></script>
+<script src="js/varal.js"></script>
+<script src="audio/onda.js"></script>
+<script src="js/manias.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/contador.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/carta.js"></script>
+<script src="js/final.js"></script>
+<script src="js/capa.js"></script>
+</body>
+</html>

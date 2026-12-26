@@ -1,0 +1,41 @@
+// Tudo o que muda com frequência fica aqui. Edite, salve e recarregue a página.
+window.CONFIG = {
+  // true: mostra a faixa de rascunho, os espaços provisórios e os botões de teste.
+  // false: esconde tudo o que ainda não foi preenchido.
+  rascunho: true,
+
+  // Preço em reais, sem R$. Falta confirmar com o custo da gráfica.
+  preco: 69.90,
+
+  // Número com 55 + DDD, só dígitos. Vazio: os botões abrem a página de teste.
+  whatsapp: '',
+
+  // Endereço do perfil, começando com https://
+  instagram: '',
+
+  // Nome e CPF ou CNPJ de quem vende. Aparece no rodapé.
+  responsavel: '',
+
+  // Dias de antecedência para o pedido.
+  diasAntes: 15,
+
+  // Destino dos outros botões. Vazio: abre a página de teste.
+  links: {
+    pix: '',
+    termos: 'termos.html',
+    privacidade: 'privacidade.html',
+    'exemplo-fita': 'exemplos/bia/',
+    'exemplo-filme': '',
+    'exemplo-album': ''
+  },
+
+  // Modelos que já existem de verdade. Com rascunho: false, só estes aparecem no pedido.
+  modelosProntos: ['fita'],
+
+  // Quantidade de fotos do pedido.
+  fotos: { min: 6, max: 10 },
+
+  // Só avaliações reais, com autorização de quem escreveu.
+  // { texto: '...', nome: '...', ocasiao: 'Aniversário' }
+  avaliacoes: []
+};

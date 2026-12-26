@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de botão | Encosta Aqui</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="criar.css">
+</head>
+<body>
+<!-- Página provisória: todo botão que ainda não tem destino cai aqui. Ver "links" no config.js. -->
+<main class="teste">
+  <a class="marca" href="index.html" aria-label="Encosta Aqui, voltar ao site"></a>
+  <h1 id="titulo">O botão funciona.</h1>
+  <p id="explica">Aqui vai entrar a página de verdade.</p>
+  <div class="acoes">
+    <a class="botao" id="principal" href="index.html">Voltar</a>
+    <a class="ligacao" id="simular" href="criar.html#pronto" style="display:inline-flex;align-items:center" hidden>Simular Pix aprovado</a>
+  </div>
+</main>
+<script>
+(() => {
+  const DE = {
+    whatsapp: ['O botão do WhatsApp funciona.', 'Aqui vai abrir a conversa, com a mensagem já escrita.'],
+    instagram: ['O botão do Instagram funciona.', 'Aqui vai abrir o perfil da Encosta Aqui.'],
+    pix: ['O botão do Pix funciona.', 'Aqui vai aparecer o código para pagar a primeira metade.'],
+    'exemplo-filme': ['O botão do modelo Filme funciona.', 'Aqui vai abrir um site de exemplo desse modelo.'],
+    'exemplo-album': ['O botão do modelo Álbum funciona.', 'Aqui vai abrir um site de exemplo desse modelo.']
+  };
+  const de = new URLSearchParams(location.search).get('de'), t = DE[de];
+  if (t) { titulo.textContent = t[0]; explica.textContent = t[1]; }
+  simular.hidden = de !== 'pix';
+  principal.addEventListener('click', e => { if (history.length > 1) { e.preventDefault(); history.back(); } });
+})();
+</script>
+</body>
+</html>

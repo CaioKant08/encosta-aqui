@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Montar o presente | Encosta Aqui</title>
+<meta name="description" content="Conte a história, mande as fotos e escolha o modelo do presente.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFDF6">
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
+<link rel="preload" href="marca/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="marca/fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="criar.css">
+</head>
+<body class="criar">
+
+<aside class="rascunho" id="rascunho" aria-label="Ferramentas de rascunho" hidden>
+  <p id="aviso-rascunho">Rascunho: nada é enviado.</p>
+  <button type="button" id="preencher">Preencher com o exemplo</button>
+</aside>
+
+<header class="cabeca">
+  <a class="marca" href="index.html" aria-label="Encosta Aqui, voltar ao site"></a>
+  <nav class="etapas" aria-label="Etapas do pedido">
+    <ol>
+      <li><button type="button" data-etapa="pessoa">Pessoa</button></li>
+      <li><button type="button" data-etapa="modelo">Modelo</button></li>
+      <li><button type="button" data-etapa="historia">História</button></li>
+      <li><button type="button" data-etapa="midia">Fotos e música</button></li>
+      <li><button type="button" data-etapa="pedido">Pedido</button></li>
+    </ol>
+    <p class="etapa-atual" id="etapa-atual"></p>
+    <div class="linha" id="linha" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 88 60"><path pathLength="1" d="M0 58H44C44 44 40 36 26 34 6 31-2 12 10 5 24-3 40 16 44 34 48 16 64-3 78 5 90 12 82 31 62 34 48 36 44 44 44 58"/></svg>
+    </div>
+  </nav>
+  <a class="ajuda" data-vai="whatsapp" data-texto="Oi! Estou montando um presente e fiquei com uma dúvida." href="teste.html?de=whatsapp">Dúvida? <span>WhatsApp</span></a>
+</header>
+
+<main class="mesa-pedido largura">
+<form id="pedido" novalidate autocomplete="off">
+
+  <!-- ===== pessoa ===== -->
+  <section class="tela-p" id="t-quem" data-tela="quem" data-etapa="pessoa" aria-labelledby="h-quem">
+    <h1 id="h-quem" tabindex="-1">Pra quem é?</h1>
+    <div class="campo">
+      <label for="nome">Nome ou apelido</label>
+      <input id="nome" name="nome" type="text" spellcheck="false" maxlength="24" aria-describedby="e-nome">
+      <p class="erro" id="e-nome" hidden>Escreva o nome de quem vai ganhar.</p>
+    </div>
+    <fieldset class="campo" aria-describedby="e-relacao">
+      <legend>O que essa pessoa é sua?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="relacao" value="Amiga"><span>Amiga</span></label>
+        <label><input type="radio" name="relacao" value="Amigo"><span>Amigo</span></label>
+        <label><input type="radio" name="relacao" value="Namorada"><span>Namorada</span></label>
+        <label><input type="radio" name="relacao" value="Namorado"><span>Namorado</span></label>
+        <label><input type="radio" name="relacao" value="Mãe"><span>Mãe</span></label>
+        <label><input type="radio" name="relacao" value="Pai"><span>Pai</span></label>
+        <label><input type="radio" name="relacao" value="Irmã"><span>Irmã</span></label>
+        <label><input type="radio" name="relacao" value="Irmão"><span>Irmão</span></label>
+        <label><input type="radio" name="relacao" value="Avó"><span>Avó</span></label>
+        <label><input type="radio" name="relacao" value="Avô"><span>Avô</span></label>
+        <label><input type="radio" name="relacao" value="Outra"><span>Outra pessoa</span></label>
+      </div>
+      <p class="erro" id="e-relacao" hidden>Escolha uma opção.</p>
+    </fieldset>
+    <fieldset class="campo" aria-describedby="d-desde e-desde">
+      <legend id="l-desde">Desde quando vocês se conhecem?</legend>
+      <div class="data-solta">
+        <label><span class="so-leitor">Dia</span><select name="dia" id="dia"><option value="">Dia</option></select></label>
+        <label><span class="so-leitor">Mês</span><select name="mes" id="mes"><option value="">Mês</option></select></label>
+        <label><span class="so-leitor">Ano</span><select name="ano" id="ano"><option value="">Ano</option></select></label>
+      </div>
+      <p class="recado" id="d-desde">Vira o contador do site. Se só lembrar o ano, já serve.</p>
+      <p class="erro" id="e-desde" hidden>Essa data não existe. Confere o dia e o ano.</p>
+    </fieldset>
+  </section>
+
+  <section class="tela-p" id="t-ocasiao" data-tela="ocasiao" data-etapa="pessoa" aria-labelledby="h-ocasiao" hidden>
+    <h1 id="h-ocasiao" tabindex="-1">Quando vai ser?</h1>
+    <fieldset class="campo">
+      <legend>Ocasião</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="ocasiao" value="Aniversário" checked><span>Aniversário</span></label>
+        <label><input type="radio" name="ocasiao" value="Dia das Mães"><span>Dia das Mães</span></label>
+        <label><input type="radio" name="ocasiao" value="Dia dos Namorados"><span>Namorados</span></label>
+        <label><input type="radio" name="ocasiao" value="Dia dos Pais"><span>Dia dos Pais</span></label>
+        <label><input type="radio" name="ocasiao" value="Surpresa"><span>Surpresa</span></label>
+      </div>
+    </fieldset>
+    <div class="campo">
+      <label for="data">Dia em que você vai entregar</label>
+      <input id="data" name="data" type="date" aria-describedby="recado-data e-data">
+      <p class="recado" id="recado-data" aria-live="polite"></p>
+      <p class="erro" id="e-data" hidden>Escolha um dia a partir de hoje.</p>
+    </div>
+  </section>
+
+  <!-- ===== modelo ===== -->
+  <section class="tela-p larga" id="t-modelo" data-tela="modelo" data-etapa="modelo" aria-labelledby="h-modelo" hidden>
+    <h1 id="h-modelo" tabindex="-1">Qual combina com <span data-quem>essa pessoa</span>?</h1>
+    <p class="apoio">Muda o visual do site inteiro. Fotos, música, quiz e carta entram em todos.</p>
+    <fieldset class="modelos" aria-describedby="e-modelo">
+      <legend class="so-leitor">Modelo do site</legend>
+      <div class="modelo" data-modelo="fita">
+        <label>
+          <input type="radio" name="modelo" value="Fita">
+          <span class="capinha"><img src="imagens/modelos/fita.webp" alt="" width="585" height="1170"></span>
+          <b>Fita</b><small>Colorido, com um laço que a pessoa puxa.</small>
+        </label>
+        <a data-vai="exemplo-fita" href="exemplos/bia/">Ver por dentro<span class="so-leitor"> o modelo Fita</span></a>
+      </div>
+      <div class="modelo" data-modelo="filme">
+        <label>
+          <input type="radio" name="modelo" value="Filme">
+          <span class="capinha c-filme" aria-hidden="true"><img src="exemplos/bia/fotos/04-aniversario.jpg" alt="" width="800" height="860"><i data-quem>Bia</i><em>Estreia hoje, só pra você</em></span>
+          <b>Filme</b><small>Escuro, com as fotos em cenas.</small>
+        </label>
+        <a data-vai="exemplo-filme" href="teste.html?de=exemplo-filme">Ver por dentro<span class="so-leitor"> o modelo Filme</span></a>
+      </div>
+      <div class="modelo" data-modelo="album">
+        <label>
+          <input type="radio" name="modelo" value="Álbum">
+          <span class="capinha c-album" aria-hidden="true"><i data-quem>Bia</i><span><img src="exemplos/bia/fotos/07-escada.jpg" alt="" width="820" height="880"></span><em>Vira a página</em></span>
+          <b>Álbum</b><small>Calmo, com cara de álbum de família.</small>
+        </label>
+        <a data-vai="exemplo-album" href="teste.html?de=exemplo-album">Ver por dentro<span class="so-leitor"> o modelo Álbum</span></a>
+      </div>
+      <label class="por-mim"><input type="radio" name="modelo" value="Escolham por mim"><span><b>Escolham por mim</b> A gente decide depois de ler a história.</span></label>
+    </fieldset>
+    <p class="erro" id="e-modelo" hidden>Escolha um modelo ou deixe com a gente.</p>
+  </section>
+
+  <!-- ===== história ===== -->
+  <section class="tela-p" id="t-risada" data-tela="risada" data-etapa="historia" aria-labelledby="h-risada" hidden>
+    <h1 id="h-risada" tabindex="-1">Conta uma história de vocês que sempre rende risada.</h1>
+    <p class="apoio" id="d-risada">Onde foi, o que deu errado, quem fez o quê.</p>
+    <div class="resposta" data-resposta="risada" data-comecos="A vez que deu tudo errado foi|Numa viagem, a gente|O maior mico foi quando|No dia em que a gente se conheceu,"></div>
+  </section>
+
+  <section class="tela-p" id="t-mania" data-tela="mania" data-etapa="historia" aria-labelledby="h-mania" hidden>
+    <h1 id="h-mania" tabindex="-1">O que <span data-quem>essa pessoa</span> faz ou fala que mais ninguém faz?</h1>
+    <p class="apoio" id="d-mania">Duas ou três coisas. Vale bordão, mania e mico.</p>
+    <div class="resposta" data-resposta="mania" data-comecos="Sempre fala|Nunca consegue|Todo mundo reconhece quando"></div>
+  </section>
+
+  <section class="tela-p" id="t-objeto" data-tela="objeto" data-etapa="historia" aria-labelledby="h-objeto" hidden>
+    <h1 id="h-objeto" tabindex="-1">Que objeto, lugar ou comida lembra <span data-quem>essa pessoa</span> na hora?</h1>
+    <p class="apoio" id="d-objeto">Conta o porquê também. É daqui que costuma sair a brincadeira do site.</p>
+    <div class="resposta" data-resposta="objeto" data-opcional data-comecos="Um objeto:|Um lugar:|Uma comida:"></div>
+  </section>
+
+  <section class="tela-p" id="t-carta" data-tela="carta" data-etapa="historia" aria-labelledby="h-carta" hidden>
+    <h1 id="h-carta" tabindex="-1">O que você queria dizer pra <span data-quem>essa pessoa</span> e nunca disse?</h1>
+    <p class="apoio" id="d-carta">Do seu jeito, sem caprichar. A gente organiza e você aprova.</p>
+    <div class="resposta" data-resposta="carta" data-opcional data-comecos="Eu nunca agradeci por|Você não sabe, mas|Eu lembro de você quando"></div>
+    <fieldset class="campo">
+      <legend>Como a carta deve soar?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="tom" value="Mais engraçada"><span>Mais engraçada</span></label>
+        <label><input type="radio" name="tom" value="Meio a meio" checked><span>Meio a meio</span></label>
+        <label><input type="radio" name="tom" value="Mais emocionante"><span>Mais emocionante</span></label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="tela-p" id="t-limites" data-tela="limites" data-etapa="historia" aria-labelledby="h-limites" hidden>
+    <h1 id="h-limites" tabindex="-1">O que não pode aparecer?</h1>
+    <p class="apoio" id="d-limites">Assunto, pessoa, apelido ou foto. Só a gente lê isso.</p>
+    <div class="resposta" data-resposta="limites" data-curta data-comecos="Nada, pode tudo."></div>
+  </section>
+
+  <!-- ===== fotos e música ===== -->
+  <section class="tela-p" id="t-fotos" data-tela="fotos" data-etapa="midia" aria-labelledby="h-fotos" hidden>
+    <h1 id="h-fotos" tabindex="-1">Agora as fotos.</h1>
+    <p class="apoio" id="d-fotos"></p>
+    <div class="soltar" id="soltar">
+      <label class="botao" for="arquivos">Escolher fotos</label>
+      <input class="so-leitor" id="arquivos" type="file" accept="image/*" multiple aria-describedby="d-fotos conta-fotos e-fotos">
+      <span class="arraste">ou arraste pra cá</span>
+      <p id="conta-fotos" aria-live="polite"></p>
+    </div>
+    <p class="erro" id="e-fotos" hidden></p>
+    <div id="com-fotos" hidden>
+      <p class="recado">Toque na foto em que o rosto aparece melhor. Ela vai no cartão.</p>
+      <ul class="fotos-grade" id="fotos-grade"></ul>
+      <div class="campo">
+        <label for="sobre-fotos">Quer contar algo sobre alguma foto?</label>
+        <textarea id="sobre-fotos" name="sobreFotos" rows="3" maxlength="800" placeholder="A do táxi foi no dia em que perdemos o ônibus."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="tela-p" id="t-musica" data-tela="musica" data-etapa="midia" aria-labelledby="h-musica" hidden>
+    <h1 id="h-musica" tabindex="-1">Qual é a música de vocês?</h1>
+    <fieldset class="campo">
+      <legend class="so-leitor">Quem escolhe a música</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="quemMusica" value="cliente" checked><span>Já sei qual</span></label>
+        <label><input type="radio" name="quemMusica" value="nos"><span>Escolham por mim</span></label>
+      </div>
+    </fieldset>
+    <div id="com-musica">
+      <div class="campo">
+        <label for="musica">Nome e artista, ou o link</label>
+        <input id="musica" name="musica" type="text" maxlength="200" aria-describedby="e-musica">
+        <p class="erro" id="e-musica" hidden>Escreva a música ou deixe com a gente.</p>
+      </div>
+      <div class="campo">
+        <label for="porque">Por que essa?</label>
+        <textarea id="porque" name="porque" rows="2" maxlength="300" placeholder="Tocou no carro, no dia da carona."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== pedido ===== -->
+  <section class="tela-p" id="t-voce" data-tela="voce" data-etapa="pedido" aria-labelledby="h-voce" hidden>
+    <h1 id="h-voce" tabindex="-1">E você?</h1>
+    <div class="campo">
+      <label for="assina">Como você assina</label>
+      <input id="assina" name="assina" type="text" maxlength="30" autocomplete="given-name" aria-describedby="d-assina e-assina">
+      <p class="recado" id="d-assina">Aparece no site e no fim da carta.</p>
+      <p class="erro" id="e-assina" hidden>Escreva como quer assinar.</p>
+    </div>
+    <div class="campo">
+      <label for="zap">Seu WhatsApp, com DDD</label>
+      <input id="zap" name="zap" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="d-zap e-zap">
+      <p class="recado" id="d-zap">A prévia chega por ele.</p>
+      <p class="erro" id="e-zap" hidden>Falta número. São 10 ou 11 dígitos, com o DDD.</p>
+    </div>
+    <div class="campo curto">
+      <label for="cep">CEP da entrega</label>
+      <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" aria-describedby="d-cep e-cep">
+      <p class="recado" id="d-cep">Pra calcular o frete. O endereço completo fica pra depois da prévia.</p>
+      <p class="erro" id="e-cep" hidden>O CEP tem 8 dígitos.</p>
+    </div>
+  </section>
+
+  <section class="tela-p" id="t-resumo" data-tela="resumo" data-etapa="pedido" aria-labelledby="h-resumo" hidden>
+    <h1 id="h-resumo" tabindex="-1">Confere antes de pagar.</h1>
+    <dl class="resumo" id="resumo"></dl>
+    <button class="ligacao apagar" type="button" id="apagar">Apagar tudo e recomeçar</button>
+  </section>
+
+  <section class="tela-p larga" id="t-pronto" data-tela="pronto" data-etapa="pedido" aria-labelledby="h-pronto" hidden>
+    <h1 id="h-pronto" tabindex="-1">Pedido recebido. Agora é com a gente.</h1>
+    <ol class="depois">
+      <li><h2>A gente monta</h2><p>Lê tudo, escreve os textos e cria a brincadeira de <span data-quem>quem vai ganhar</span>.</p></li>
+      <li><h2>Você vê a prévia</h2><p>Em até 3 dias úteis, no WhatsApp <b id="zap-final"></b>. Dá pra pedir uma rodada de ajustes.</p></li>
+      <li><h2>O cartão vai pra sua casa</h2><p>Depois da outra metade, a gente imprime, testa e envia.</p></li>
+    </ol>
+    <div class="acoes">
+      <a class="botao" data-vai="whatsapp" data-texto="Oi! Acabei de fazer um pedido no site." href="teste.html?de=whatsapp">Falar no WhatsApp</a>
+      <button class="ligacao" type="button" id="outro">Montar outro presente</button>
+    </div>
+  </section>
+
+  <div class="barra" id="barra">
+    <button class="ligacao" type="button" id="voltar">Voltar</button>
+    <button class="botao" type="submit" id="seguir">Continuar</button>
+    <span class="salvo" id="salvo" role="status"></span>
+  </div>
+</form>
+
+<!-- ===== lado: cartão, exemplos e valor ===== -->
+<aside class="lado" id="lado" aria-label="Acompanhamento">
+  <div data-lado="cartao">
+    <div class="esboco" id="esboco">
+      <div class="esboco-foto"><span>a foto entra aqui</span></div>
+      <p><b data-nome-cartao></b><i class="marca" aria-hidden="true"></i></p>
+    </div>
+    <p class="legenda">Um esboço do cartão. A arte de verdade vem na prévia.</p>
+  </div>
+
+  <!-- respostas inventadas da Lu; o que elas viraram está no ar em exemplos/bia/ -->
+  <figure class="vira" data-lado="risada" hidden>
+    <blockquote>Perdemos o último ônibus e ela jurou que parava um táxi no braço. Quarenta minutos depois, voltamos de carona.</blockquote>
+    <figcaption>A resposta da Lu virou o quiz:</figcaption>
+    <div class="papelzinho p-quiz"><b>No dia do último ônibus, como a gente voltou?</b><span>De táxi</span><span>A pé</span><span class="certa">De carona</span></div>
+  </figure>
+  <figure class="vira" data-lado="mania" hidden>
+    <blockquote>Ela pede o café e come só o chantilly.</blockquote>
+    <figcaption>A resposta da Lu virou uma etiqueta na foto:</figcaption>
+    <div class="p-foto"><img src="exemplos/bia/fotos/09-retrato.jpg" alt="Bia sorrindo com uma taça de café com chantilly" width="900" height="1125" loading="lazy"><span>Come o chantilly todo de colher. O café, quem termina sou eu.</span></div>
+  </figure>
+  <figure class="vira" data-lado="objeto" hidden>
+    <blockquote>O café onde a gente se conheceu. Dez minutos olhando pro celular, quatro horas conversando.</blockquote>
+    <figcaption>A resposta da Lu virou uma brincadeira: a Bia gira o céu até voltar àquele dia.</figcaption>
+    <div class="p-ceu"><img src="imagens/prints/ceu.webp" alt="Céu noturno com a Lua num arco de fita e a conta: 1.587 vezes o Sol nasceu" width="780" height="747" loading="lazy"></div>
+  </figure>
+  <figure class="vira" data-lado="carta" hidden>
+    <blockquote>Um dia cheguei na casa dela sem conseguir falar. Ela não perguntou nada, só fez café. Nunca agradeci.</blockquote>
+    <figcaption>A resposta da Lu virou a carta:</figcaption>
+    <div class="papelzinho p-carta"><p>Eu não agradeci na hora e fui deixando passar. Obrigada, Bia. Eu te amo, tá?</p><span>Lu</span></div>
+  </figure>
+
+  <div class="conta" data-lado="resumo" hidden>
+    <h2>O presente completo</h2>
+    <p class="valor"><span data-preco="inteiro">R$ 00,00</span> <small>+ frete</small></p>
+    <ul>
+      <li><span>Agora, no Pix</span><b data-preco="metade">R$ 00,00</b></li>
+      <li><span>Depois da prévia</span><b data-preco="resto">R$ 00,00</b></li>
+      <li><span>Frete</span><b id="frete">pelo CEP</b></li>
+    </ul>
+    <p class="aperto" id="aperto" hidden></p>
+    <label class="aceite"><input type="checkbox" id="aceite" form="pedido" name="aceite" aria-describedby="e-aceite"><span>Posso usar essas fotos e aceito os <a data-vai="termos" href="termos.html" target="_blank">termos</a> e a <a data-vai="privacidade" href="privacidade.html" target="_blank">privacidade</a>.</span></label>
+    <p class="erro" id="e-aceite" hidden>Marque para continuar.</p>
+    <button class="botao" type="submit" form="pedido" id="pagar">Pagar no Pix</button>
+    <p class="garante">7 dias para se arrepender. Suas fotos são apagadas 30 dias depois da entrega.</p>
+  </div>
+</aside>
+</main>
+
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script src="criar.js"></script>
+</body>
+</html>

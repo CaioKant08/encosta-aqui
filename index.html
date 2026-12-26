@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encosta Aqui: um presente que abre no celular</title>
+<meta name="description" content="Um cartão que abre um site só sobre a pessoa, com fotos, música, quiz e uma carta sua.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFDF6">
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
+<link rel="preload" href="marca/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="marca/fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="imagens/banco/mao.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<a class="pular" href="#como-funciona">Pular a demonstração</a>
+
+<aside class="rascunho" id="rascunho" aria-label="Aviso de rascunho" hidden>
+  <p id="faltam"></p>
+  <button type="button" id="alternar-marcas" aria-pressed="false">Esconder marcações</button>
+</aside>
+
+<main>
+
+<!-- ============ DEMONSTRAÇÃO ============ -->
+<section class="trilho" id="trilho" aria-label="Demonstração do presente">
+  <div class="palco" id="palco" data-passo="0">
+    <header class="topo">
+      <a class="marca" href="#trilho" aria-label="Encosta Aqui, início"></a>
+      <nav aria-label="Principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#preco">Preço</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+    </header>
+
+    <div class="falas">
+      <div class="fala abertura" data-fala="0">
+        <h1>Encostou o celular, abriu o presente.</h1>
+        <p>Um cartão que abre um site só sobre a pessoa.</p>
+        <div class="acoes">
+          <a class="botao" href="criar.html">Quero dar um</a>
+          <button class="ligacao" type="button" id="encostar">Ver o que abre</button>
+        </div>
+      </div>
+      <div class="fala" data-fala="1"><h2>Abre na hora, sem aplicativo.</h2></div>
+      <div class="fala" data-fala="2"><h2>As fotos de vocês.</h2></div>
+      <div class="fala" data-fala="3"><h2>A música de vocês.</h2></div>
+      <div class="fala" data-fala="4"><h2>Um quiz que destrava a carta.</h2></div>
+      <div class="fala" data-fala="5"><h2>E o que você queria dizer.</h2><div class="acoes"><a class="botao claro" href="criar.html">Quero dar um</a><a class="ligacao" data-vai="exemplo-fita" href="exemplos/bia/">Abrir o site da Bia</a></div></div>
+    </div>
+
+    <div class="cena">
+      <div class="fone" id="fone">
+        <div class="tela">
+          <div class="visor bloqueio" data-tela="0" aria-hidden="true">
+            <time>19:42</time>
+            <div class="aviso"><i></i><p><b>Encosta Aqui</b>Tem um presente pra você</p></div>
+          </div>
+          <!-- prints do site em exemplos/bia/ -->
+          <div class="visor" data-tela="1"><img class="print" src="imagens/prints/capa.webp" alt="Capa do site: papel de presente com uma fita vermelha, escrito Pra Bia, da Lu" width="780" height="1688"></div>
+          <div class="visor" data-tela="2"><img class="print" src="imagens/prints/fotos.webp" alt="Fotos de Bia e Lu penduradas numa fita, começando pelo primeiro café" width="780" height="1688"></div>
+          <div class="visor" data-tela="3"><img class="print" src="imagens/prints/musica.webp" alt="A música Sweet You, com a frase: tocou no carro, no dia da carona" width="780" height="1688"></div>
+          <div class="visor quiz" data-tela="4">
+            <img class="print" src="imagens/prints/quiz.webp" alt="Quiz: por que a gente foi embora do primeiro café?" width="780" height="1688">
+            <button type="button" data-print="quiz-0" style="--y:40.08%;--l:59.2%"><span class="so-leitor">Acabou o assunto</span></button>
+            <button type="button" data-print="quiz-1" data-certa style="--y:47.66%;--l:72.5%"><span class="so-leitor">O café estava fechando</span></button>
+            <button type="button" data-print="quiz-2" style="--y:55.25%;--l:59.8%"><span class="so-leitor">Ia perder o ônibus</span></button>
+            <em class="so-leitor" aria-live="polite"></em>
+          </div>
+          <div class="visor" data-tela="5"><img class="print" src="imagens/prints/carta.webp" alt="" width="780" height="1688"></div>
+        </div>
+      </div>
+
+      <button class="mao" type="button" id="cartao" aria-label="Encostar o cartão no celular">
+        <img src="imagens/banco/mao.webp" alt="" width="1400" height="979" draggable="false">
+        <svg class="sinal" viewBox="0 0 120 120" aria-hidden="true">
+          <path class="laco" pathLength="1" d="M60 112C60 84 58 72 60 62 40 66 14 56 20 34 26 14 54 36 60 62 66 36 94 14 100 34 106 56 80 66 60 62"/>
+          <path class="arco" pathLength="1" d="M44 74q16-15 32 0"/>
+          <path class="arco" pathLength="1" d="M30 57q30-28 60 0"/>
+          <path class="arco" pathLength="1" d="M16 40q44-41 88 0"/>
+        </svg>
+      </button>
+
+      <div class="folha" id="folha">
+        <p>Eu não agradeci na hora e fui deixando passar. Obrigada, Bia. Eu te amo, tá?</p>
+        <span>Lu</span>
+      </div>
+    </div>
+
+    <div class="partes" role="group" aria-label="Partes do site">
+      <button type="button" data-ir="1">Capa</button>
+      <button type="button" data-ir="2">Fotos</button>
+      <button type="button" data-ir="3">Música</button>
+      <button type="button" data-ir="4">Quiz</button>
+      <button type="button" data-ir="5">Carta</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTRASTE ============ -->
+<section class="mesa" aria-labelledby="t-mesa">
+  <div>
+    <h2 id="t-mesa">Caneca ela já tem.</h2>
+    <p>Uma história com você, só ela.</p>
+  </div>
+  <figure>
+    <img src="imagens/banco/amigos.webp" alt="Quatro amigos rindo em volta de uma mesa" width="1600" height="1600" loading="lazy">
+  </figure>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="como largura" id="como-funciona" aria-labelledby="t-como">
+  <h2 id="t-como">Você conta a história. A gente monta.</h2>
+  <ol>
+    <li>
+      <div><h3>Responde cinco perguntas</h3><p>Escrevendo ou gravando áudio. Manda as fotos e paga metade no Pix.</p></div>
+      <div class="conversa">
+        <p class="msg nos">O que a Bia faz que mais ninguém faz?</p>
+        <div class="msg audio" role="img" aria-label="Resposta em áudio, de quarenta e dois segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><div class="onda" data-onda="28"></div><span>0:42</span></div>
+      </div>
+    </li>
+    <li>
+      <div><h3>Vê a prévia</h3><p>No WhatsApp, em até 3 dias úteis. A outra metade, só depois.</p></div>
+      <div class="conversa">
+        <p class="msg nos">A prévia da Bia ficou pronta</p>
+        <p class="msg">Só troca a terceira foto?</p>
+      </div>
+    </li>
+    <li>
+      <div><h3>Recebe em casa</h3><p>Cartão impresso e testado.</p></div>
+      <div class="conversa">
+        <div class="msg nos foto-msg" data-espaco="embalagem/envio" data-nome="Pacote pronto para envio"><img src="imagens/banco/pacote.webp" alt="Pessoa fechando uma caixa de papelão" width="1200" height="801" loading="lazy"></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ SÓ DESSA PESSOA ============ -->
+<section class="so largura" id="personalizado" aria-labelledby="t-so">
+  <div class="so-lado">
+    <h2 id="t-so">Uma parte feita com o que você contar.</h2>
+    <p>Todo site tem uma brincadeira tirada da história. Escolha uma resposta e teste.</p>
+    <div class="falas-reais" role="tablist" aria-label="Respostas de exemplo" aria-orientation="vertical">
+      <button type="button" role="tab" id="aba-chave" aria-controls="painel-chave" aria-selected="true"><b>“Perde a chave toda semana.”</b><span>Duda, sobre a Nina</span></button>
+      <button type="button" role="tab" id="aba-pai" aria-controls="painel-pai" aria-selected="false" tabindex="-1"><b>“Sempre fala que já tá chegando.”</b><span>Léo, sobre o pai</span></button>
+      <button type="button" role="tab" id="aba-praia" aria-controls="painel-praia" aria-selected="false" tabindex="-1"><b>“Vive com saudade da praia.”</b><span>Bel, sobre a Rê</span></button>
+    </div>
+  </div>
+  <div class="so-palco">
+    <div class="painel p-geladeira" role="tabpanel" id="painel-chave" aria-labelledby="aba-chave">
+      <p class="diz" id="fala-geladeira" aria-live="polite">Cadê a chave da Nina?</p>
+      <svg id="geladeira" viewBox="0 0 340 372" role="group" aria-label="Geladeira aberta">
+        <rect x="6" y="4" width="328" height="364" rx="24" fill="#fff"/>
+        <rect x="22" y="20" width="296" height="332" rx="14" fill="#D5DCF3"/>
+        <path d="M22 122h296M22 232h296" stroke="#fff" stroke-width="7"/>
+        <g data-item="Leite. Vencido, mas leite." role="button" tabindex="0" aria-label="Olhar atrás do leite">
+          <path d="M44 58 56 36h34l12 22v60H44z" fill="#fff"/><path d="M44 58h58l-12-22H56z" fill="#242F86"/><path d="M44 78h58v24H44z" fill="#242F86"/>
+        </g>
+        <g data-item="Suco. Só o suco." role="button" tabindex="0" aria-label="Olhar atrás do suco">
+          <path d="M136 50c0-6 4-8 4-14V28h20v8c0 6 14 12 14 28v54h-48V64c0-6 10-8 10-14z" fill="#F08A3C"/><path d="M138 20h24v11h-24z" fill="#161B43"/><path d="M126 76h48v22h-48z" fill="#FFEDAB"/>
+        </g>
+        <g data-item="Ovos. Conferi os seis." role="button" tabindex="0" aria-label="Olhar atrás dos ovos">
+          <g fill="#F3D9BE"><ellipse cx="216" cy="92" rx="13" ry="17"/><ellipse cx="243" cy="92" rx="13" ry="17"/><ellipse cx="270" cy="92" rx="13" ry="17"/></g><path d="M198 94h90l-6 24h-78z" fill="#8A8DA3"/>
+        </g>
+        <g data-item="Queijo. Que saudade dele inteiro." role="button" tabindex="0" aria-label="Olhar atrás do queijo">
+          <path d="m42 200 78-34v62H42z" fill="#F5C33B"/><path d="m42 200 78-34v14L42 212z" fill="#E0A81F"/><circle cx="100" cy="206" r="8" fill="#E0A81F"/><circle cx="68" cy="217" r="5" fill="#E0A81F"/>
+        </g>
+        <g class="chave" aria-hidden="true"><circle cx="214" cy="204" r="15"/><path d="M229 204h52M265 204v13M277 204v10"/></g>
+        <g class="pote" data-item="Achou! Atrás do sorvete, que é feijão." data-certo role="button" tabindex="0" aria-label="Olhar atrás do pote de sorvete">
+          <path d="M178 176h122l-9 52H187z" fill="#FFEDAB"/><path d="M172 164h134v15H172z" fill="#C8372D"/><text x="239" y="211" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="23" fill="#C8372D">sorvete</text>
+        </g>
+        <g data-item="Alface. Comprada com esperança." role="button" tabindex="0" aria-label="Olhar atrás da alface">
+          <path d="M50 340c-22-22-12-58 14-60 6-20 38-22 48-4 28-4 40 36 20 64z" fill="#5E9C5B"/><path d="M92 340c-2-22-4-34-2-46M92 326c-10-6-16-14-20-20M94 322c8-6 14-12 20-22" fill="none" stroke="#CFE5B8" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g data-item="Tomate. Nada aqui." role="button" tabindex="0" aria-label="Olhar atrás dos tomates">
+          <circle cx="190" cy="314" r="26" fill="#C8372D"/><circle cx="236" cy="318" r="22" fill="#DB4B3F"/><path d="M182 290l8 7 9-8M230 298l6 6 8-7" fill="none" stroke="#3F7A45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <button class="ligacao" type="button" id="esconder" hidden>Esconder de novo</button>
+    </div>
+
+    <div class="painel p-rua" role="tabpanel" id="painel-pai" aria-labelledby="aba-pai" hidden>
+      <p class="diz" id="fala-rua" aria-live="polite">“Já tô chegando.”</p>
+      <svg viewBox="0 0 340 330" aria-hidden="true">
+        <path id="rua" d="M44 292H214C270 292 296 262 296 232 296 200 270 180 226 180H116C66 180 44 152 44 122 44 88 70 62 116 62H262"/>
+        <path id="rua-feita" d="M44 292H214C270 292 296 262 296 232 296 200 270 180 226 180H116C66 180 44 152 44 122 44 88 70 62 116 62H262"/>
+        <path class="casa" d="M14 250 44 222l30 28h-8v22H22v-22z"/>
+        <path class="alfinete" d="M284 74c-14-16-22-26-22-38a22 22 0 0 1 44 0c0 12-8 22-22 38Z"/><circle cx="284" cy="36" r="8" fill="#FFEDAB"/>
+        <g id="ponto"><circle r="17" fill="#161B43"/><circle r="7" fill="#FFEDAB"/></g>
+      </svg>
+      <button class="botao" type="button" id="andar">Segura pra ele andar</button>
+    </div>
+
+    <div class="painel p-vidro" role="tabpanel" id="painel-praia" aria-labelledby="aba-praia" hidden>
+      <img id="foto-praia" src="imagens/banco/dupla.webp" alt="Duas amigas abraçadas na praia" width="1200" height="800">
+      <canvas id="vidro" aria-hidden="true"></canvas>
+      <p class="diz" id="fala-vidro" aria-live="polite">Passa o dedo no vidro.</p>
+      <button class="botao claro pequeno" type="button" id="limpar">Limpar tudo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O QUE CHEGA ============ -->
+<section class="chega largura" aria-labelledby="t-chega">
+  <h2 id="t-chega">O que chega</h2>
+  <div class="pecas">
+    <figure class="larga">
+      <div data-espaco="embalagem/principal" data-nome="Cartão e embalagem"><img src="imagens/banco/envelope.webp" alt="Cartão com a foto e o nome da Bia sobre um envelope" width="1400" height="933" loading="lazy"></div>
+      <figcaption><b>O cartão</b> com a foto e o nome da pessoa.</figcaption>
+    </figure>
+    <figure>
+      <div><img src="imagens/banco/celular.webp" alt="Mão segurando um celular com o site da Bia aberto" width="1400" height="933" loading="lazy" style="object-position:32% 50%"></div>
+      <figcaption><b>O site</b>, 6 meses no ar. <a data-vai="exemplo-fita" href="exemplos/bia/">Abrir o da Bia</a></figcaption>
+    </figure>
+    <figure>
+      <div data-espaco="embalagem/qrcode" data-nome="Verso do cartão com o QR code"><img src="imagens/banco/frente-verso.webp" alt="Frente e verso do cartão, com o QR code no verso" width="1400" height="993" loading="lazy" style="object-position:72% 50%"></div>
+      <figcaption><b>O QR code</b>, se a aproximação falhar.</figcaption>
+    </figure>
+    <figure class="larga">
+      <div data-espaco="embalagem/bilhete" data-nome="Bilhete com a mensagem"><img src="imagens/banco/bilhete.webp" alt="Mãos escrevendo em um envelope sobre uma mesa de madeira" width="1200" height="800" loading="lazy"></div>
+      <figcaption><b>O bilhete</b> com a sua mensagem. <span class="marcacao">a confirmar</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ AVALIAÇÕES ============ -->
+<section class="avaliacoes" id="avaliacoes" aria-labelledby="t-aval">
+  <div class="largura mural">
+    <figure class="reacao" data-espaco="avaliacoes/reacao" data-nome="Vídeo de uma reação"><img src="imagens/banco/reacao.webp" alt="Mulher rindo ao olhar para o celular" width="900" height="1200" loading="lazy"></figure>
+    <div class="relatos">
+      <h2 id="t-aval">A cara de quem recebeu</h2>
+      <div id="depoimentos"></div>
+      <div class="dupla">
+        <figure data-espaco="avaliacoes/conversa-1" data-nome="Mensagem de cliente"><img src="imagens/banco/dupla.webp" alt="Duas amigas abraçadas na praia" width="1200" height="800" loading="lazy"></figure>
+        <figure data-espaco="avaliacoes/conversa-2" data-nome="Mensagem de cliente"><img src="imagens/banco/casal.webp" alt="Casal rindo com um celular na mão" width="1200" height="801" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREÇO ============ -->
+<section class="preco" id="preco" aria-labelledby="t-preco">
+  <div class="largura preco-grade">
+    <div class="pendurado">
+      <svg class="fio" viewBox="0 0 120 260" aria-hidden="true"><path d="M60 0V96C38 100 12 90 18 66 24 46 54 68 60 96 66 68 96 46 102 66 108 90 82 100 60 96 58 150 62 200 60 252"/></svg>
+      <div class="etiqueta">
+        <h2 id="t-preco">O presente completo</h2>
+        <p class="valor"><span data-preco="inteiro">R$ 00,00</span> <small>+ frete</small></p>
+        <p class="inclui">Cartão impresso e um site com fotos, música, quiz, carta e uma brincadeira feita com a história de vocês.</p>
+        <div class="metades">
+          <p><b data-preco="metade">R$ 00,00</b> no pedido</p>
+          <p><b data-preco="resto">R$ 00,00</b> depois da prévia</p>
+        </div>
+        <a class="botao" href="criar.html">Quero dar um</a>
+      </div>
+    </div>
+    <ul class="garantias">
+      <li><h3>Você vê antes de pagar tudo</h3><p>Com uma rodada de ajustes.</p></li>
+      <li><h3>7 dias para se arrepender</h3><p>Devolvemos o dinheiro.</p></li>
+      <li><h3>Suas fotos são apagadas</h3><p>30 dias depois da entrega.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section class="duvidas largura" id="duvidas" aria-labelledby="t-duv">
+  <div>
+    <h2 id="t-duv">Dúvidas</h2>
+    <p class="outra" data-some>Ficou outra? <a data-vai="whatsapp" data-texto="Oi! Tenho uma dúvida sobre o presente." href="teste.html?de=whatsapp">Chama no WhatsApp</a></p>
+  </div>
+  <div class="perguntas">
+    <details name="duvidas"><summary>Funciona em qualquer celular?</summary><p>Se não ler por aproximação, a câmera abre pelo QR code.</p></details>
+    <details name="duvidas"><summary>Com quanto tempo preciso pedir?</summary><p>Pelo menos 15 dias antes da data.</p></details>
+    <details name="duvidas"><summary>E se eu não souber o que escrever?</summary><p>Cada pergunta traz um exemplo e um começo de frase. Você conta do seu jeito, a gente escreve e você aprova.</p></details>
+    <details name="duvidas"><summary>Posso parar e continuar depois?</summary><p>Pode. As respostas e as fotos ficam salvas no aparelho em que você começou.</p></details>
+    <details name="duvidas"><summary>Quem consegue ver o site?</summary><p>Só quem tem o cartão ou o link.</p></details>
+    <details name="duvidas"><summary>Quanto tempo o site fica no ar?</summary><p>6 meses. O cartão fica de lembrança.</p></details>
+  </div>
+</section>
+
+<!-- ============ COMEÇAR ============ -->
+<section class="pedido" id="pedido" aria-labelledby="t-pedido">
+  <div class="largura pedido-grade">
+    <form id="formulario" action="criar.html" novalidate>
+      <h2 id="t-pedido">Pra quem é?</h2>
+      <p>São cinco perguntas, as fotos e uma música. Se parar no meio, as respostas ficam salvas.</p>
+      <div class="campo">
+        <label for="nome">Nome ou apelido</label>
+        <input id="nome" type="text" autocomplete="off" spellcheck="false" maxlength="24">
+      </div>
+      <div class="enviar">
+        <button class="botao" type="submit" id="enviar">Montar o presente</button>
+        <span>Nada é cobrado agora.</span>
+      </div>
+    </form>
+    <div class="esboco" id="esboco" aria-hidden="true">
+      <div class="esboco-foto"><span>a foto entra aqui</span><img src="exemplos/bia/fotos/09-retrato.jpg" alt="" loading="lazy"></div>
+      <p><b data-nome-cartao>Bia</b><i class="marca"></i></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <span class="marca" role="img" aria-label="Encosta Aqui"></span>
+    <ul>
+      <li><a data-vai="whatsapp" data-texto="Oi! Vim pelo site da Encosta Aqui." href="teste.html?de=whatsapp">WhatsApp</a></li>
+      <li><a data-vai="instagram" href="teste.html?de=instagram">Instagram</a></li>
+      <li><a data-vai="termos" href="termos.html">Termos</a></li>
+      <li><a data-vai="privacidade" href="privacidade.html">Privacidade</a></li>
+      <li id="responsavel"><span class="marcacao">Nome e CPF ou CNPJ</span></li>
+    </ul>
+    <p>As pessoas e histórias dos exemplos são inventadas.</p>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo" inert>
+  <p><b data-preco="inteiro">R$ 00,00</b> + frete</p>
+  <a class="botao pequeno" href="criar.html">Quero dar um</a>
+</div>
+
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script src="pagina.js"></script>
+<script src="brincadeiras.js"></script>
+</body>
+</html>

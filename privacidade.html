@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade | Encosta Aqui</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="criar.css">
+</head>
+<body>
+<main class="folha-texto">
+  <a class="marca" href="index.html" aria-label="Encosta Aqui, voltar ao site"></a>
+  <h1>Privacidade</h1>
+  <p class="atualizado">Atualizado em 24 de dezembro de 2026.</p>
+  <h2>O que a gente recebe</h2>
+  <p>Seu nome, WhatsApp e endereço de entrega. Também o que você conta sobre a pessoa: respostas, áudios, fotos e música.</p>
+  <h2>Enquanto você preenche</h2>
+  <p>As respostas ficam salvas só no seu aparelho. Para apagar, use o botão no fim do resumo do pedido.</p>
+  <h2>Para que serve</h2>
+  <p>Para montar o site, imprimir o cartão, falar com você e entregar. Nada além disso.</p>
+  <h2>Quem vê o site</h2>
+  <p>Só quem tem o cartão ou o link. Só mostramos seu presente em divulgação se você autorizar.</p>
+  <h2>Quando a gente apaga</h2>
+  <p>As fotos e os áudios que você mandou são apagados 30 dias depois da entrega. As fotos que entraram no site ficam nele até ele sair do ar, em 6 meses.</p>
+  <h2>Seus direitos</h2>
+  <p>Você pode pedir para ver, corrigir ou apagar seus dados quando quiser. Quem recebeu o presente também pode.</p>
+
+  <h2>Quem responde</h2>
+  <p>Encosta Aqui<span id="quem"></span>. Dúvida ou pedido, <a data-vai="whatsapp" data-some href="teste.html?de=whatsapp">chama no WhatsApp</a>.</p>
+</main>
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script>
+if (CONFIG.responsavel) quem.textContent = ', de ' + CONFIG.responsavel;
+else if (CONFIG.rascunho) quem.innerHTML = ' <span class="marcacao">Nome e CPF ou CNPJ</span>';
+</script>
+</body>
+</html>
