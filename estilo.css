@@ -3,7 +3,7 @@
 @font-face{font-family:"Nunito Sans";src:url("marca/fontes/nunito.woff2") format("woff2");font-weight:200 1000;font-display:swap}
 :root{
   --marinho:#161B43;--azul:#242F86;--creme:#FFEDAB;--papel:#FFFDF6;
-  --cinza:#5B5F7C;--fio:rgb(22 27 67/.16);--areia:#F5F2E9;
+  --cinza:#5B5F7C;--ambar:#FFC02E;--verde:#1F7A4C;--fio:rgb(22 27 67/.16);--areia:#F5F2E9;
   --titulo:"Fredoka","Trebuchet MS",sans-serif;--texto:"Nunito Sans","Segoe UI",sans-serif;
   --sai:cubic-bezier(.2,.9,.25,1);--move:cubic-bezier(.65,0,.2,1);
   --margem:clamp(1.25rem,5vw,4.5rem);--respiro:clamp(4.5rem,9vw,8rem);
@@ -30,6 +30,7 @@ section{scroll-margin-top:1rem}
 
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.6rem;border:0;border-radius:12px;background:var(--azul);color:var(--papel);font:700 1.0625rem/1.2 var(--texto);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .16s ease-out,background-color .2s ease}
 .botao.pequeno{min-height:2.75rem;padding-inline:1.15rem;font-size:1rem}
+.botao.comprar{min-height:3.75rem;background:linear-gradient(#FFD15C,var(--ambar));color:var(--marinho);font-size:1.1875rem;box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 -3px 0 #E09A0C}
 .botao.claro{background:var(--creme);color:var(--marinho)}
 .botao:active{transform:scale(.97)}
 .ligacao{min-height:3.25rem;padding:0 .25rem;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}
@@ -46,7 +47,7 @@ section{scroll-margin-top:1rem}
 .limpo .marcacao,.limpo .vazio{display:none}
 
 /* ===== demonstração ===== */
-.trilho{height:340svh}
+.trilho{height:600svh}
 .palco{--fh:min(80svh,45rem);--fw:calc(var(--fh)*.4621);position:sticky;top:0;height:100svh;min-height:30rem;overflow:hidden;background:var(--papel);transition:background-color .6s ease,color .6s ease}
 .palco[data-passo="5"]{background:var(--marinho);color:var(--papel)}
 .topo{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;height:5rem;padding-inline:var(--margem)}
@@ -198,19 +199,23 @@ figcaption b{font-weight:800}
 
 /* ===== preço ===== */
 .preco{background:var(--marinho);color:var(--papel);overflow:hidden}
-.preco-grade{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:end;padding-bottom:var(--respiro)}
+.preco-grade{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:center;padding-bottom:var(--respiro)}
 .pendurado{position:relative;max-width:34rem;padding-top:12rem}
 .fio{position:absolute;left:50%;top:0;width:6.25rem;margin-left:-3.125rem;fill:none;stroke:var(--creme);stroke-width:2;stroke-linecap:round}
 .etiqueta{position:relative;isolation:isolate;padding:4rem clamp(1.5rem,4vw,3rem) clamp(1.75rem,3.5vw,2.75rem);color:var(--marinho)}
-.etiqueta::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:radial-gradient(circle at 50% 1.75rem,var(--marinho) .5rem,transparent .54rem),var(--creme);transform:rotate(-1.6deg)}
+.etiqueta::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:radial-gradient(circle at 50% 1.75rem,var(--marinho) .5rem,transparent .54rem),var(--papel);transform:rotate(-1.6deg)}
 .etiqueta h2{font-size:1.375rem}
 .valor{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .75rem;margin-top:.35rem;font:700 clamp(3.4rem,7.6vw,5.75rem)/1 var(--titulo);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .valor small{font:600 1.25rem/1 var(--texto);letter-spacing:0}
-.inclui{margin-top:1rem;line-height:1.45}
-.metades{display:grid;grid-template-columns:1fr 1fr;margin-block:1.75rem;border-block:1px solid rgb(22 27 67/.22)}
-.metades p{padding-block:.9rem;line-height:1.35}
-.metades p+p{padding-left:1.25rem;border-left:1px solid rgb(22 27 67/.22)}
-.metades b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.lancamento{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;margin-top:.9rem}
+.lancamento b{padding:.25rem .7rem;border-radius:6px;background:var(--verde);color:#fff;font-size:.9375rem}
+.lancamento span{color:var(--cinza)}
+.economia{margin-top:.6rem;color:var(--verde);font-size:1.125rem}
+.leva{display:grid;gap:.5rem}
+.leva li{position:relative;padding-left:1.9rem;line-height:1.4}
+.leva li::before{content:"";position:absolute;left:.3rem;top:.2rem;width:.42rem;height:.8rem;border:solid var(--verde);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.conta .leva li::before{border-color:var(--ambar)}
+.etiqueta .leva{margin-block:1.4rem 1.6rem;padding-top:1.4rem;border-top:1px solid var(--fio)}
 .etiqueta .botao{width:100%}
 .garantias li{padding-block:1.35rem;border-top:1px solid rgb(255 253 246/.22)}
 .garantias li:last-child{padding-bottom:0}
@@ -245,7 +250,7 @@ figcaption b{font-weight:800}
 .opcoes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.45rem}
 .opcoes label{position:relative}
 .opcoes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opcoes span{display:flex;align-items:center;min-height:2.75rem;padding:0 1rem;border:1px solid #8A8DA3;border-radius:10px;background:var(--papel);font-weight:600}
+.opcoes span{transition:background-color .22s ease,color .22s ease,border-color .22s ease;display:flex;align-items:center;min-height:2.75rem;padding:0 1rem;border:1px solid #8A8DA3;border-radius:10px;background:var(--papel);font-weight:600}
 .opcoes input:checked+span{border-color:var(--marinho);background:var(--marinho);color:var(--papel)}
 .opcoes input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
 .enviar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:2rem}
@@ -268,7 +273,8 @@ figcaption b{font-weight:800}
 .rodape .largura{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
 .rodape ul{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-left:auto}
 .rodape a{color:inherit}
-.rodape p{width:100%;color:var(--cinza)}
+.rodape .direitos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;width:100%;padding-top:1.25rem;border-top:1px solid var(--fio);color:var(--cinza)}
+.folha-texto .direitos{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--fio);color:var(--cinza);font-size:.9375rem}
 .fixo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:flex-end;gap:1.25rem;padding:.6rem max(var(--margem),50vw - 35rem);background:var(--papel);border-bottom:1px solid var(--fio);transform:translateY(-101%);visibility:hidden;transition:transform .3s var(--sai),visibility 0s .3s}
 .fixo.visivel{transform:none;visibility:visible;transition:transform .3s var(--sai),visibility 0s}
 .fixo p{white-space:nowrap}
@@ -276,6 +282,7 @@ figcaption b{font-weight:800}
 @media (hover:hover){
   .botao:hover{background:var(--marinho)}
   .botao.claro:hover{background:var(--papel)}
+  .botao.comprar:hover{background:var(--ambar)}
   .partes button:hover{opacity:1}
   .topo nav a:hover,.perguntas summary:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 }

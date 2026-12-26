@@ -7,6 +7,10 @@ window.CONFIG = {
   // Preço em reais, sem R$. Falta confirmar com o custo da gráfica.
   preco: 69.90,
 
+  // Preço que passa a valer depois do lançamento. É dele que sai o "você economiza".
+  // Só deixe aqui um valor que você vai mesmo cobrar. Vazio (0): o desconto some do site.
+  precoDepois: 89.90,
+
   // Número com 55 + DDD, só dígitos. Vazio: os botões abrem a página de teste.
   whatsapp: '',
 

@@ -11,7 +11,7 @@
 <link rel="preload" href="marca/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="marca/fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="imagens/banco/mao.webp" as="image">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=12260044">
 </head>
 <body>
 
@@ -116,14 +116,14 @@
   <h2 id="t-como">Você conta a história. A gente monta.</h2>
   <ol>
     <li>
-      <div><h3>Responde cinco perguntas</h3><p>Escrevendo ou gravando áudio. Manda as fotos e paga metade no Pix.</p></div>
+      <div><h3>Responde cinco perguntas</h3><p>Escrevendo ou gravando áudio. Manda as fotos e paga no Pix.</p></div>
       <div class="conversa">
         <p class="msg nos">O que a Bia faz que mais ninguém faz?</p>
         <div class="msg audio" role="img" aria-label="Resposta em áudio, de quarenta e dois segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><div class="onda" data-onda="28"></div><span>0:42</span></div>
       </div>
     </li>
     <li>
-      <div><h3>Vê a prévia</h3><p>No WhatsApp, em até 3 dias úteis. A outra metade, só depois.</p></div>
+      <div><h3>Vê a prévia</h3><p>No WhatsApp, em até 3 dias úteis. O cartão só é impresso quando você aprova.</p></div>
       <div class="conversa">
         <p class="msg nos">A prévia da Bia ficou pronta</p>
         <p class="msg">Só troca a terceira foto?</p>
@@ -248,17 +248,23 @@
       <svg class="fio" viewBox="0 0 120 260" aria-hidden="true"><path d="M60 0V96C38 100 12 90 18 66 24 46 54 68 60 96 66 68 96 46 102 66 108 90 82 100 60 96 58 150 62 200 60 252"/></svg>
       <div class="etiqueta">
         <h2 id="t-preco">O presente completo</h2>
+        <p class="lancamento" data-promo><b>Preço de lançamento</b> <span><s data-preco="depois">R$ 00,00</s> depois do lançamento</span></p>
         <p class="valor"><span data-preco="inteiro">R$ 00,00</span> <small>+ frete</small></p>
-        <p class="inclui">Cartão impresso e um site com fotos, música, quiz, carta e uma brincadeira feita com a história de vocês.</p>
-        <div class="metades">
-          <p><b data-preco="metade">R$ 00,00</b> no pedido</p>
-          <p><b data-preco="resto">R$ 00,00</b> depois da prévia</p>
-        </div>
-        <a class="botao" href="criar.html">Quero dar um</a>
+        <p class="economia" data-promo>Você economiza <b data-preco="economia">R$ 00,00</b></p>
+        <ul class="leva">
+          <li>Cartão impresso com a foto e o nome</li>
+          <li>Aproximação e QR code</li>
+          <li>Site só sobre a pessoa, 6 meses no ar</li>
+          <li>De 6 a 10 fotos e a música de vocês</li>
+          <li>Quiz e brincadeira feitos da história</li>
+          <li>Carta escrita com o que você contar</li>
+          <li>Prévia e uma rodada de ajustes</li>
+        </ul>
+        <a class="botao comprar" href="criar.html">Quero dar um</a>
       </div>
     </div>
     <ul class="garantias">
-      <li><h3>Você vê antes de pagar tudo</h3><p>Com uma rodada de ajustes.</p></li>
+      <li><h3>Nada é impresso sem você aprovar</h3><p>A prévia chega antes, com uma rodada de ajustes.</p></li>
       <li><h3>7 dias para se arrepender</h3><p>Devolvemos o dinheiro.</p></li>
       <li><h3>Suas fotos são apagadas</h3><p>30 dias depois da entrega.</p></li>
     </ul>
@@ -274,7 +280,7 @@
   <div class="perguntas">
     <details name="duvidas"><summary>Funciona em qualquer celular?</summary><p>Se não ler por aproximação, a câmera abre pelo QR code.</p></details>
     <details name="duvidas"><summary>Com quanto tempo preciso pedir?</summary><p>Pelo menos 15 dias antes da data.</p></details>
-    <details name="duvidas"><summary>E se eu não souber o que escrever?</summary><p>Cada pergunta traz um exemplo e um começo de frase. Você conta do seu jeito, a gente escreve e você aprova.</p></details>
+    <details name="duvidas"><summary>E se eu não souber o que escrever?</summary><p>Cada pergunta traz um exemplo e um botão que escreve o começo da frase. Você conta do seu jeito, a gente escreve e você aprova.</p></details>
     <details name="duvidas"><summary>Posso parar e continuar depois?</summary><p>Pode. As respostas e as fotos ficam salvas no aparelho em que você começou.</p></details>
     <details name="duvidas"><summary>Quem consegue ver o site?</summary><p>Só quem tem o cartão ou o link.</p></details>
     <details name="duvidas"><summary>Quanto tempo o site fica no ar?</summary><p>6 meses. O cartão fica de lembrança.</p></details>
@@ -314,7 +320,10 @@
       <li><a data-vai="privacidade" href="privacidade.html">Privacidade</a></li>
       <li id="responsavel"><span class="marcacao">Nome e CPF ou CNPJ</span></li>
     </ul>
-    <p>As pessoas e histórias dos exemplos são inventadas.</p>
+    <div class="direitos">
+      <p>© 2026 Encosta Aqui. Todos os direitos reservados.</p>
+      <p>As pessoas e histórias dos exemplos são inventadas.</p>
+    </div>
   </div>
 </footer>
 
@@ -323,9 +332,9 @@
   <a class="botao pequeno" href="criar.html">Quero dar um</a>
 </div>
 
-<script src="config.js"></script>
-<script src="comum.js"></script>
-<script src="pagina.js"></script>
-<script src="brincadeiras.js"></script>
+<script src="config.js?v=12260044"></script>
+<script src="comum.js?v=12260044"></script>
+<script src="pagina.js?v=12260044"></script>
+<script src="brincadeiras.js?v=12260044"></script>
 </body>
 </html>

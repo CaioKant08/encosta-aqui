@@ -10,10 +10,40 @@
 <link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
 <link rel="preload" href="marca/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="marca/fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="criar.css">
+<link rel="stylesheet" href="estilo.css?v=12260044">
+<link rel="stylesheet" href="criar.css?v=12260044">
 </head>
 <body class="criar">
+
+<!-- emojis desenhados em vetor: os da carta e os da barrinha de detalhes -->
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <defs>
+    <radialGradient id="g-pele" cx=".36" cy=".26" r=".82"><stop offset="0" stop-color="#FFF0A0"/><stop offset=".42" stop-color="#FFD23F"/><stop offset=".8" stop-color="#F9AE1B"/><stop offset="1" stop-color="#DE8410"/></radialGradient>
+    <linearGradient id="g-brilho" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-boca" x2="0" y2="1"><stop offset="0" stop-color="#4A1210"/><stop offset="1" stop-color="#8E2420"/></linearGradient>
+    <linearGradient id="g-agua" x2="0" y2="1"><stop offset="0" stop-color="#C4EDFF"/><stop offset=".55" stop-color="#5DBDF5"/><stop offset="1" stop-color="#2383D6"/></linearGradient>
+    <radialGradient id="g-amor" cx=".32" cy=".24" r=".9"><stop offset="0" stop-color="#FF9A94"/><stop offset=".4" stop-color="#F0414B"/><stop offset="1" stop-color="#A20F2C"/></radialGradient>
+    <g id="e-base"><circle cx="32" cy="32" r="28" fill="url(#g-pele)"/><path d="M8.500 44a28 28 0 0 0 47 0 30 30 0 0 1-47 0Z" fill="#C96A08" opacity=".28"/><ellipse cx="27" cy="13.500" rx="14" ry="6.500" fill="url(#g-brilho)" transform="rotate(-14 27 13.500)"/></g>
+  </defs>
+  <symbol id="e-ri" viewBox="0 0 64 64"><use href="#e-base"/>
+    <path d="M14.500 28c2.500-6.500 10-6.500 12.500 0M37 28c2.500-6.500 10-6.500 12.500 0" fill="none" stroke="#5B2D0B" stroke-width="3.400" stroke-linecap="round"/>
+    <path d="M15.500 35h33c0 11.500-7 19-16.500 19s-16.500-7.500-16.500-19Z" fill="url(#g-boca)"/><path d="M17 35h30v3.500a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2Z" fill="#fff"/><path d="M23 50.500c3-5.500 15-5.500 18 0a16 16 0 0 1-18 0Z" fill="#F2687A"/>
+    <path d="M12.500 29.500c2 5.500 1.500 11.500-3.500 13S.500 41 2.500 37s7-5 10-7.500ZM51.500 29.500c-2 5.500-1.500 11.500 3.500 13s8.500-1.500 6.500-5.500-7-5-10-7Z" fill="url(#g-agua)"/><path d="M5 38.500c.8-1.600 2-2.400 3.500-3M59 38.500c-.8-1.600-2-2.400-3.500-3" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="e-lingua" viewBox="0 0 64 64"><use href="#e-base"/>
+    <path d="M14 27c2.500-6 10-6 12.500 0" fill="none" stroke="#5B2D0B" stroke-width="3.400" stroke-linecap="round"/><path d="M36 14.500c4-3 9-2.500 12 .5" fill="none" stroke="#5B2D0B" stroke-width="2.600" stroke-linecap="round"/>
+    <ellipse cx="42.500" cy="25.500" rx="6.200" ry="7" fill="#fff"/><circle cx="42" cy="26.500" r="3.700" fill="#3A1C08"/><circle cx="43.400" cy="24.800" r="1.300" fill="#fff"/>
+    <path d="M16 36c9 4 23 4 32 0-1 9-7 15-16 15s-15-6-16-15Z" fill="url(#g-boca)"/><path d="M25 44c0-3 14-3 14 0v9a7 7 0 0 1-14 0Z" fill="#F2687A"/><path d="M32 45v7" stroke="#C93F57" stroke-width="1.800" stroke-linecap="round"/><path d="M27.500 46v5" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".6"/></symbol>
+  <symbol id="e-choro" viewBox="0 0 64 64"><use href="#e-base"/>
+    <path d="M12.500 20c3-3.500 7-4.500 11-4M51.500 20c-3-3.500-7-4.500-11-4" fill="none" stroke="#5B2D0B" stroke-width="2.600" stroke-linecap="round"/>
+    <circle cx="20.500" cy="30" r="7.800" fill="#2B1406"/><circle cx="43.500" cy="30" r="7.800" fill="#2B1406"/><g fill="#fff"><circle cx="17.800" cy="26.800" r="2.900"/><circle cx="40.800" cy="26.800" r="2.900"/><circle cx="23.500" cy="32" r="1.500"/><circle cx="46.500" cy="32" r="1.500"/></g>
+    <path d="M13 34c4 4.500 11 4.500 15 0-.5 4-3.500 6-7.500 6S13.500 38 13 34ZM36 34c4 4.500 11 4.500 15 0-.5 4-3.500 6-7.500 6s-7-2-7.500-6Z" fill="url(#g-agua)"/>
+    <path d="M16.500 39c2.500 5 3.500 8.500 1.500 11.500-1.700 2.400-5.300 2.400-6.800 0-1.900-3 1.800-7 5.300-11.500Z" fill="url(#g-agua)"/>
+    <path d="M25.500 49c3.500-4 9.500-4 13 0" fill="none" stroke="#5B2D0B" stroke-width="3.200" stroke-linecap="round"/></symbol>
+  <symbol id="e-coracao" viewBox="0 0 64 64"><path d="M32 57C16 46 5 36 5 22.500 5 13.500 12 7.500 19.500 7.500c5.500 0 10 3 12.500 7.500 2.500-4.500 7-7.500 12.500-7.500C52 7.500 59 13.500 59 22.500 59 36 48 46 32 57Z" fill="url(#g-amor)"/><path d="M32 57C20 48.800 10.800 41 7 32c7 9 15.500 13.500 25 13.500S50 41 57 32c-3.800 9-13 16.800-25 25Z" fill="#6E0A20" opacity=".22"/><path d="M11 20.500c.5-4.500 4-7.500 8-7.500" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" opacity=".75"/></symbol>
+  <symbol id="e-gota" viewBox="0 0 64 64"><path d="M32 6c9 14 17 23 17 34a17 17 0 0 1-34 0C15 29 23 20 32 6Z" fill="url(#g-agua)"/><path d="M22 40c0 5 3 8.500 7 9.500" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="e-quase" viewBox="0 0 64 64"><use href="#e-base"/><ellipse cx="21.500" cy="27.500" rx="3.700" ry="5.200" fill="#4A230A"/><ellipse cx="42.500" cy="27.500" rx="3.700" ry="5.200" fill="#4A230A"/><path d="M20 41c6 7.500 18 7.500 24 0" fill="none" stroke="#5B2D0B" stroke-width="3.400" stroke-linecap="round"/></symbol>
+  <symbol id="e-amei" viewBox="0 0 64 64"><use href="#e-base"/><g fill="url(#g-amor)"><path d="M20 35C12 29.500 8.500 25.500 8.500 20.500c0-6.500 8.500-8 11.500-2 3-6 11.500-4.500 11.500 2 0 5-3.500 9-11.500 14.500Z"/><path d="M44 35c-8-5.500-11.500-9.500-11.500-14.500 0-6.500 8.500-8 11.500-2 3-6 11.500-4.500 11.500 2 0 5-3.500 9-11.500 14.500Z"/></g><path d="M18 40h28c-1 8.500-6.500 14-14 14s-13-5.500-14-14Z" fill="url(#g-boca)"/><path d="M24.500 51.500c3-4 12-4 15 0a14 14 0 0 1-15 0Z" fill="#F2687A"/></symbol>
+</svg>
 
 <aside class="rascunho" id="rascunho" aria-label="Ferramentas de rascunho" hidden>
   <p id="aviso-rascunho">Rascunho: nada é enviado.</p>
@@ -33,7 +63,7 @@
     <p class="etapa-atual" id="etapa-atual"></p>
     <div class="linha" id="linha" aria-hidden="true">
       <i></i>
-      <svg viewBox="0 0 88 60"><path pathLength="1" d="M0 58H44C44 44 40 36 26 34 6 31-2 12 10 5 24-3 40 16 44 34 48 16 64-3 78 5 90 12 82 31 62 34 48 36 44 44 44 58"/></svg>
+      <svg viewBox="0 0 88 60"><path pathLength="1" d="M0 58H44C36 58 32 58 26 57 6 54-2 35 10 28 24 20 40 40 44 58 48 40 64 20 78 28 90 35 82 54 62 57 56 58 52 58 44 58H88"/></svg>
     </div>
   </nav>
   <a class="ajuda" data-vai="whatsapp" data-texto="Oi! Estou montando um presente e fiquei com uma dúvida." href="teste.html?de=whatsapp">Dúvida? <span>WhatsApp</span></a>
@@ -50,50 +80,48 @@
       <input id="nome" name="nome" type="text" spellcheck="false" maxlength="24" aria-describedby="e-nome">
       <p class="erro" id="e-nome" hidden>Escreva o nome de quem vai ganhar.</p>
     </div>
-    <fieldset class="campo" aria-describedby="e-relacao">
-      <legend>O que essa pessoa é sua?</legend>
-      <div class="opcoes">
-        <label><input type="radio" name="relacao" value="Amiga"><span>Amiga</span></label>
-        <label><input type="radio" name="relacao" value="Amigo"><span>Amigo</span></label>
-        <label><input type="radio" name="relacao" value="Namorada"><span>Namorada</span></label>
-        <label><input type="radio" name="relacao" value="Namorado"><span>Namorado</span></label>
-        <label><input type="radio" name="relacao" value="Mãe"><span>Mãe</span></label>
-        <label><input type="radio" name="relacao" value="Pai"><span>Pai</span></label>
-        <label><input type="radio" name="relacao" value="Irmã"><span>Irmã</span></label>
-        <label><input type="radio" name="relacao" value="Irmão"><span>Irmão</span></label>
-        <label><input type="radio" name="relacao" value="Avó"><span>Avó</span></label>
-        <label><input type="radio" name="relacao" value="Avô"><span>Avô</span></label>
-        <label><input type="radio" name="relacao" value="Outra"><span>Outra pessoa</span></label>
-      </div>
+    <div class="campo">
+      <span class="rotulo" id="l-relacao">O que essa pessoa é sua?</span>
+      <select name="relacao" hidden>
+        <option value=""></option>
+        <optgroup label="Amizade"><option>Amiga</option><option>Amigo</option></optgroup>
+        <optgroup label="Amor"><option>Namorada</option><option>Namorado</option></optgroup>
+        <optgroup label="Família"><option>Mãe</option><option>Pai</option><option>Irmã</option><option>Irmão</option><option>Avó</option><option>Avô</option></optgroup>
+        <option value="Outra">Outra pessoa</option>
+      </select>
+      <button class="seletor" type="button" id="b-relacao" data-lista="relacao" data-vazio="Escolha na lista" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-relacao b-relacao" aria-describedby="e-relacao"><span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg></button>
       <p class="erro" id="e-relacao" hidden>Escolha uma opção.</p>
-    </fieldset>
-    <fieldset class="campo" aria-describedby="d-desde e-desde">
-      <legend id="l-desde">Desde quando vocês se conhecem?</legend>
-      <div class="data-solta">
-        <label><span class="so-leitor">Dia</span><select name="dia" id="dia"><option value="">Dia</option></select></label>
-        <label><span class="so-leitor">Mês</span><select name="mes" id="mes"><option value="">Mês</option></select></label>
-        <label><span class="so-leitor">Ano</span><select name="ano" id="ano"><option value="">Ano</option></select></label>
-      </div>
+    </div>
+    <div class="campo">
+      <span class="rotulo" id="l-desde">Desde quando vocês se conhecem?</span>
+      <select name="dia" hidden><option value=""></option></select>
+      <select name="mes" hidden><option value=""></option></select>
+      <select name="ano" hidden><option value=""></option></select>
+      <button class="seletor" type="button" id="b-desde" data-vazio="Escolha a data" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="l-desde b-desde" aria-describedby="d-desde e-desde"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></button>
       <p class="recado" id="d-desde">Vira o contador do site. Se só lembrar o ano, já serve.</p>
       <p class="erro" id="e-desde" hidden>Essa data não existe. Confere o dia e o ano.</p>
-    </fieldset>
+    </div>
   </section>
 
   <section class="tela-p" id="t-ocasiao" data-tela="ocasiao" data-etapa="pessoa" aria-labelledby="h-ocasiao" hidden>
     <h1 id="h-ocasiao" tabindex="-1">Quando vai ser?</h1>
-    <fieldset class="campo">
-      <legend>Ocasião</legend>
-      <div class="opcoes">
-        <label><input type="radio" name="ocasiao" value="Aniversário" checked><span>Aniversário</span></label>
-        <label><input type="radio" name="ocasiao" value="Dia das Mães"><span>Dia das Mães</span></label>
-        <label><input type="radio" name="ocasiao" value="Dia dos Namorados"><span>Namorados</span></label>
-        <label><input type="radio" name="ocasiao" value="Dia dos Pais"><span>Dia dos Pais</span></label>
-        <label><input type="radio" name="ocasiao" value="Surpresa"><span>Surpresa</span></label>
-      </div>
-    </fieldset>
     <div class="campo">
-      <label for="data">Dia em que você vai entregar</label>
-      <input id="data" name="data" type="date" aria-describedby="recado-data e-data">
+      <span class="rotulo" id="l-ocasiao">Ocasião</span>
+      <select name="ocasiao" hidden>
+        <option value=""></option>
+        <option>Aniversário</option>
+        <option>Dia das Mães</option>
+        <option>Dia dos Namorados</option>
+        <option>Dia dos Pais</option>
+        <option value="Surpresa">Surpresa, sem data especial</option>
+      </select>
+      <button class="seletor" type="button" id="b-ocasiao" data-lista="ocasiao" data-vazio="Escolha na lista" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-ocasiao b-ocasiao" aria-describedby="e-ocasiao"><span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg></button>
+      <p class="erro" id="e-ocasiao" hidden>Escolha a ocasião.</p>
+    </div>
+    <div class="campo">
+      <span class="rotulo" id="l-data">Dia em que você vai entregar</span>
+      <input name="data" type="date" hidden>
+      <button class="seletor" type="button" id="b-data" data-vazio="Escolha o dia" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="l-data b-data" aria-describedby="recado-data e-data"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></button>
       <p class="recado" id="recado-data" aria-live="polite"></p>
       <p class="erro" id="e-data" hidden>Escolha um dia a partir de hoje.</p>
     </div>
@@ -138,33 +166,46 @@
   <section class="tela-p" id="t-risada" data-tela="risada" data-etapa="historia" aria-labelledby="h-risada" hidden>
     <h1 id="h-risada" tabindex="-1">Conta uma história de vocês que sempre rende risada.</h1>
     <p class="apoio" id="d-risada">Onde foi, o que deu errado, quem fez o quê.</p>
-    <div class="resposta" data-resposta="risada" data-comecos="A vez que deu tudo errado foi|Numa viagem, a gente|O maior mico foi quando|No dia em que a gente se conheceu,"></div>
+    <div class="resposta" data-resposta="risada" data-ideal="200" data-comecos="A vez que deu tudo errado foi|Numa viagem, a gente|O maior mico foi quando|No dia em que a gente se conheceu,|A gente jurou nunca contar, mas|Era pra ser um dia normal, até que|Até hoje a gente ri de quando|Tudo começou com uma ideia ruim:"></div>
   </section>
 
   <section class="tela-p" id="t-mania" data-tela="mania" data-etapa="historia" aria-labelledby="h-mania" hidden>
     <h1 id="h-mania" tabindex="-1">O que <span data-quem>essa pessoa</span> faz ou fala que mais ninguém faz?</h1>
     <p class="apoio" id="d-mania">Duas ou três coisas. Vale bordão, mania e mico.</p>
-    <div class="resposta" data-resposta="mania" data-comecos="Sempre fala|Nunca consegue|Todo mundo reconhece quando"></div>
+    <div class="resposta" data-resposta="mania" data-ideal="140" data-comecos="Sempre fala|Nunca consegue|Todo mundo reconhece quando|Fica sem graça quando|Tem mania de|Se deixar, passa o dia|A risada é inconfundível porque|Jura que não, mas sempre"></div>
   </section>
 
   <section class="tela-p" id="t-objeto" data-tela="objeto" data-etapa="historia" aria-labelledby="h-objeto" hidden>
     <h1 id="h-objeto" tabindex="-1">Que objeto, lugar ou comida lembra <span data-quem>essa pessoa</span> na hora?</h1>
     <p class="apoio" id="d-objeto">Conta o porquê também. É daqui que costuma sair a brincadeira do site.</p>
-    <div class="resposta" data-resposta="objeto" data-opcional data-comecos="Um objeto:|Um lugar:|Uma comida:"></div>
+    <div class="resposta" data-resposta="objeto" data-opcional data-ideal="120" data-comecos="O objeto que é a cara dessa pessoa:|O lugar que é só nosso:|A comida que lembra na hora:|Não dá pra ver sem lembrar:|Na casa tem sempre|A gente sempre volta pra"></div>
   </section>
 
   <section class="tela-p" id="t-carta" data-tela="carta" data-etapa="historia" aria-labelledby="h-carta" hidden>
     <h1 id="h-carta" tabindex="-1">O que você queria dizer pra <span data-quem>essa pessoa</span> e nunca disse?</h1>
     <p class="apoio" id="d-carta">Do seu jeito, sem caprichar. A gente organiza e você aprova.</p>
-    <div class="resposta" data-resposta="carta" data-opcional data-comecos="Eu nunca agradeci por|Você não sabe, mas|Eu lembro de você quando"></div>
-    <fieldset class="campo">
-      <legend>Como a carta deve soar?</legend>
-      <div class="opcoes">
-        <label><input type="radio" name="tom" value="Mais engraçada"><span>Mais engraçada</span></label>
-        <label><input type="radio" name="tom" value="Meio a meio" checked><span>Meio a meio</span></label>
-        <label><input type="radio" name="tom" value="Mais emocionante"><span>Mais emocionante</span></label>
-      </div>
+    <div class="resposta" data-resposta="carta" data-opcional data-ideal="180" data-comecos="Eu nunca agradeci por|Você não sabe, mas|Eu lembro de você quando|Se não fosse você, eu|O dia em que você mais me ajudou foi|Eu devia ter dito isso antes:|O que eu mais admiro em você é|Tem uma coisa que eu guardo desde"></div>
+  </section>
+
+  <section class="tela-p larga" id="t-tom" data-tela="tom" data-etapa="historia" aria-labelledby="h-tom" hidden>
+    <h1 id="h-tom" tabindex="-1">Como a carta deve soar?</h1>
+    <p class="apoio">A história é a mesma. Muda o jeito de contar.</p>
+    <fieldset class="tons" aria-describedby="e-tom">
+      <legend class="so-leitor">Tom da carta</legend>
+      <label class="tom tom-ri" data-chuva="ri">
+        <input type="radio" name="tom" value="Mais engraçada">
+        <span class="tom-face"><span class="tom-emojis" aria-hidden="true"><svg><use href="#e-lingua"/></svg><svg><use href="#e-ri"/></svg></span><b>Mais engraçada</b><small>Pra rir do começo ao fim.</small></span>
+      </label>
+      <label class="tom tom-meio" data-chuva="meio">
+        <input type="radio" name="tom" value="Meio a meio">
+        <span class="tom-face"><span class="tom-emojis" aria-hidden="true"><svg><use href="#e-ri"/></svg><svg><use href="#e-choro"/></svg></span><b>Meio a meio</b><small>Ri numa linha, chora na outra.</small></span>
+      </label>
+      <label class="tom tom-amor" data-chuva="amor">
+        <input type="radio" name="tom" value="Mais emocionante">
+        <span class="tom-face"><span class="tom-emojis" aria-hidden="true"><svg><use href="#e-choro"/></svg><svg><use href="#e-coracao"/></svg></span><b>Mais emocionante</b><small>Pode separar o lenço.</small></span>
+      </label>
     </fieldset>
+    <p class="erro" id="e-tom" hidden>Escolha como a carta deve soar.</p>
   </section>
 
   <section class="tela-p" id="t-limites" data-tela="limites" data-etapa="historia" aria-labelledby="h-limites" hidden>
@@ -185,12 +226,24 @@
     </div>
     <p class="erro" id="e-fotos" hidden></p>
     <div id="com-fotos" hidden>
-      <p class="recado">Toque na foto em que o rosto aparece melhor. Ela vai no cartão.</p>
-      <ul class="fotos-grade" id="fotos-grade"></ul>
-      <div class="campo">
-        <label for="sobre-fotos">Quer contar algo sobre alguma foto?</label>
-        <textarea id="sobre-fotos" name="sobreFotos" rows="3" maxlength="800" placeholder="A do táxi foi no dia em que perdemos o ônibus."></textarea>
+      <div class="ficha">
+        <figure class="revelada">
+          <div class="revelada-foto"><img id="foto-atual" alt=""><span class="sem-previa" id="foto-sem-previa" hidden></span></div>
+          <figcaption id="legenda-atual"></figcaption>
+        </figure>
+        <div class="ficha-texto">
+          <div class="ficha-topo">
+            <p aria-live="polite"><span class="so-leitor">Foto </span><b id="qual-foto"></b></p>
+            <button class="vira-pagina" type="button" id="foto-antes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button>
+            <button class="vira-pagina" type="button" id="foto-depois" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button>
+          </div>
+          <label for="sobre-foto">O que tem nessa foto?</label>
+          <textarea id="sobre-foto" rows="3" maxlength="140" placeholder="Foi no dia em que perdemos o ônibus."></textarea>
+          <button class="usar-cartao" type="button" id="usar-cartao" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
+        </div>
       </div>
+      <p class="recado">Toque numa foto pra escrever sobre ela. No cartão, vai a que mostra melhor o rosto.</p>
+      <ul class="fotos-grade" id="fotos-grade"></ul>
     </div>
   </section>
 
@@ -250,7 +303,7 @@
     <ol class="depois">
       <li><h2>A gente monta</h2><p>Lê tudo, escreve os textos e cria a brincadeira de <span data-quem>quem vai ganhar</span>.</p></li>
       <li><h2>Você vê a prévia</h2><p>Em até 3 dias úteis, no WhatsApp <b id="zap-final"></b>. Dá pra pedir uma rodada de ajustes.</p></li>
-      <li><h2>O cartão vai pra sua casa</h2><p>Depois da outra metade, a gente imprime, testa e envia.</p></li>
+      <li><h2>O cartão vai pra sua casa</h2><p>Você aprova a prévia, a gente imprime, testa e envia.</p></li>
     </ol>
     <div class="acoes">
       <a class="botao" data-vai="whatsapp" data-texto="Oi! Acabei de fazer um pedido no site." href="teste.html?de=whatsapp">Falar no WhatsApp</a>
@@ -277,45 +330,52 @@
 
   <!-- respostas inventadas da Lu; o que elas viraram está no ar em exemplos/bia/ -->
   <figure class="vira" data-lado="risada" hidden>
+    <div class="espia"><img src="exemplos/bia/fotos/09-retrato.jpg" alt="" width="900" height="1125" loading="lazy"><p><b>Espia o presente da Bia</b><span>A Lu respondeu essa mesma pergunta</span></p></div>
     <blockquote>Perdemos o último ônibus e ela jurou que parava um táxi no braço. Quarenta minutos depois, voltamos de carona.</blockquote>
-    <figcaption>A resposta da Lu virou o quiz:</figcaption>
+    <figcaption>e isso virou o quiz</figcaption>
     <div class="papelzinho p-quiz"><b>No dia do último ônibus, como a gente voltou?</b><span>De táxi</span><span>A pé</span><span class="certa">De carona</span></div>
   </figure>
   <figure class="vira" data-lado="mania" hidden>
+    <div class="espia"><img src="exemplos/bia/fotos/09-retrato.jpg" alt="" width="900" height="1125" loading="lazy"><p><b>Espia o presente da Bia</b><span>A Lu respondeu essa mesma pergunta</span></p></div>
     <blockquote>Ela pede o café e come só o chantilly.</blockquote>
-    <figcaption>A resposta da Lu virou uma etiqueta na foto:</figcaption>
+    <figcaption>e isso virou uma etiqueta na foto</figcaption>
     <div class="p-foto"><img src="exemplos/bia/fotos/09-retrato.jpg" alt="Bia sorrindo com uma taça de café com chantilly" width="900" height="1125" loading="lazy"><span>Come o chantilly todo de colher. O café, quem termina sou eu.</span></div>
   </figure>
   <figure class="vira" data-lado="objeto" hidden>
+    <div class="espia"><img src="exemplos/bia/fotos/09-retrato.jpg" alt="" width="900" height="1125" loading="lazy"><p><b>Espia o presente da Bia</b><span>A Lu respondeu essa mesma pergunta</span></p></div>
     <blockquote>O café onde a gente se conheceu. Dez minutos olhando pro celular, quatro horas conversando.</blockquote>
-    <figcaption>A resposta da Lu virou uma brincadeira: a Bia gira o céu até voltar àquele dia.</figcaption>
+    <figcaption>e isso virou uma brincadeira: a Bia gira o céu até voltar àquele dia</figcaption>
     <div class="p-ceu"><img src="imagens/prints/ceu.webp" alt="Céu noturno com a Lua num arco de fita e a conta: 1.587 vezes o Sol nasceu" width="780" height="747" loading="lazy"></div>
   </figure>
   <figure class="vira" data-lado="carta" hidden>
+    <div class="espia"><img src="exemplos/bia/fotos/09-retrato.jpg" alt="" width="900" height="1125" loading="lazy"><p><b>Espia o presente da Bia</b><span>A Lu respondeu essa mesma pergunta</span></p></div>
     <blockquote>Um dia cheguei na casa dela sem conseguir falar. Ela não perguntou nada, só fez café. Nunca agradeci.</blockquote>
-    <figcaption>A resposta da Lu virou a carta:</figcaption>
+    <figcaption>e isso virou a carta</figcaption>
     <div class="papelzinho p-carta"><p>Eu não agradeci na hora e fui deixando passar. Obrigada, Bia. Eu te amo, tá?</p><span>Lu</span></div>
   </figure>
 
   <div class="conta" data-lado="resumo" hidden>
-    <h2>O presente completo</h2>
+    <h2>Tudo o que você leva</h2>
+    <ul class="leva" id="leva"></ul>
+    <dl class="contas">
+      <div data-promo><dt>Preço depois do lançamento</dt><dd><s data-preco="depois">R$ 00,00</s></dd></div>
+      <div class="desconto" data-promo><dt>Você economiza</dt><dd>−<span data-preco="economia">R$ 00,00</span></dd></div>
+      <div><dt>Frete</dt><dd id="frete">pelo CEP</dd></div>
+    </dl>
+    <p class="lancamento" data-promo><b>Preço de lançamento</b></p>
     <p class="valor"><span data-preco="inteiro">R$ 00,00</span> <small>+ frete</small></p>
-    <ul>
-      <li><span>Agora, no Pix</span><b data-preco="metade">R$ 00,00</b></li>
-      <li><span>Depois da prévia</span><b data-preco="resto">R$ 00,00</b></li>
-      <li><span>Frete</span><b id="frete">pelo CEP</b></li>
-    </ul>
     <p class="aperto" id="aperto" hidden></p>
     <label class="aceite"><input type="checkbox" id="aceite" form="pedido" name="aceite" aria-describedby="e-aceite"><span>Posso usar essas fotos e aceito os <a data-vai="termos" href="termos.html" target="_blank">termos</a> e a <a data-vai="privacidade" href="privacidade.html" target="_blank">privacidade</a>.</span></label>
     <p class="erro" id="e-aceite" hidden>Marque para continuar.</p>
-    <button class="botao" type="submit" form="pedido" id="pagar">Pagar no Pix</button>
-    <p class="garante">7 dias para se arrepender. Suas fotos são apagadas 30 dias depois da entrega.</p>
+    <button class="botao comprar" type="submit" form="pedido" id="pagar">Pagar no Pix</button>
+    <p class="garante">Nada é impresso sem você aprovar a prévia. 7 dias para se arrepender. Suas fotos são apagadas 30 dias depois da entrega.</p>
   </div>
 </aside>
 </main>
 
-<script src="config.js"></script>
-<script src="comum.js"></script>
-<script src="criar.js"></script>
+<script src="config.js?v=12260044"></script>
+<script src="comum.js?v=12260044"></script>
+<script src="campos.js?v=12260044"></script>
+<script src="criar.js?v=12260044"></script>
 </body>
 </html>

@@ -128,12 +128,22 @@
   };
   mostra(0);
 
+  /* rolando, a demonstração anda uma tela por vez: um gesto forte não pula as do meio */
+  let alvo = 0, espera = null;
+  const anda = () => {
+    if (espera || travado || passo === alvo) return;
+    const saiu = passo === 0;
+    vaiPara(passo + Math.sign(alvo - passo));
+    espera = setTimeout(() => { espera = null; anda(); }, calmo ? 0 : saiu ? 1500 : 650);
+  };
+
   const percurso = () => trilho.offsetHeight - palco.offsetHeight;
   /* clicar numa aba vai direto: a rolagem não passa pelas telas do meio */
   let travado = false, destrava;
   const solto = () => { clearTimeout(destrava); if (travado) { travado = false; posiciona(); } };
   const rolaAte = n => {
     travado = true;
+    alvo = n;
     clearTimeout(destrava);
     destrava = setTimeout(solto, 1500);
     vaiPara(n);
@@ -147,7 +157,7 @@
   const fixo = $('#fixo');
   function posiciona() {
     const t = trilho.getBoundingClientRect(), p = percurso();
-    if (!travado && p > 0) vaiPara(Math.max(0, Math.min(ULTIMO, Math.round(-t.top / p * ULTIMO))));
+    if (!travado && p > 0) { alvo = Math.max(0, Math.min(ULTIMO, Math.round(-t.top / p * ULTIMO))); anda(); }
     // some na oferta e daí para baixo: lá já existem o botão e o formulário
     const visivel = t.bottom < innerHeight * .4 && $('#preco').getBoundingClientRect().top > innerHeight * .9;
     fixo.classList.toggle('visivel', visivel);

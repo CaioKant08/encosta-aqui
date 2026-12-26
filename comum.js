@@ -4,9 +4,9 @@ window.ENCOSTA = (() => {
   const $$ = s => [...document.querySelectorAll(s)];
   const temPreco = typeof C.preco === 'number' && C.preco > 0;
   const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  // arredonda em centavos para as duas metades somarem o valor exato
-  const metade = temPreco ? Math.round(C.preco * 100 / 2) / 100 : 0;
-  const valores = { inteiro: C.preco, metade, resto: temPreco ? C.preco - metade : 0 };
+  const temPromo = temPreco && C.precoDepois > C.preco;
+  const valores = { inteiro: C.preco, depois: temPromo ? C.precoDepois : 0, economia: temPromo ? Math.round((C.precoDepois - C.preco) * 100) / 100 : 0 };
+  if (!temPromo) $$('[data-promo]').forEach(e => { e.hidden = true; });
   if (temPreco) $$('[data-preco]').forEach(e => { e.textContent = reais(valores[e.dataset.preco]); });
 
   /* Enquanto o destino de verdade não existe, o botão abre a página de teste.
@@ -22,5 +22,16 @@ window.ENCOSTA = (() => {
     // no ar, botão sem destino não aparece
     if (!C.rascunho && a.getAttribute('href').startsWith('teste.html')) (a.closest('[data-some]') || a).hidden = true;
   });
-  return { C, temPreco, reais, valores, destino };
+
+  /* toda opção tocada responde com um pulinho e um fade */
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', e => {
+    if (calmo.matches || !e.target.closest) return;
+    const radio = e.target.matches('input[type=radio]');
+    const alvo = radio ? e.target.nextElementSibling : e.target.closest('button,.botao,.ligacao,summary,input[type=checkbox]');
+    if (!alvo || alvo.closest('.mao,.quiz')) return;
+    alvo.animate({ scale: [.955, 1.02, 1], opacity: [.65, 1, 1] }, { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }, true);
+
+  return { C, temPreco, temPromo, reais, valores, destino };
 })();
