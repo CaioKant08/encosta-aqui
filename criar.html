@@ -10,8 +10,8 @@
 <link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
 <link rel="preload" href="marca/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="marca/fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=12260044">
-<link rel="stylesheet" href="criar.css?v=12260044">
+<link rel="stylesheet" href="estilo.css?v=12311646">
+<link rel="stylesheet" href="criar.css?v=12311646">
 </head>
 <body class="criar">
 
@@ -144,18 +144,18 @@
       <div class="modelo" data-modelo="filme">
         <label>
           <input type="radio" name="modelo" value="Filme">
-          <span class="capinha c-filme" aria-hidden="true"><img src="exemplos/bia/fotos/04-aniversario.jpg" alt="" width="800" height="860"><i data-quem>Bia</i><em>Estreia hoje, só pra você</em></span>
-          <b>Filme</b><small>Escuro, com as fotos em cenas.</small>
+          <span class="capinha do-topo"><img src="imagens/modelos/filme.webp" alt="" width="585" height="1170"></span>
+          <b>Filme</b><small>Cinema antigo, com as fotos em cenas.</small>
         </label>
-        <a data-vai="exemplo-filme" href="teste.html?de=exemplo-filme">Ver por dentro<span class="so-leitor"> o modelo Filme</span></a>
+        <a data-vai="exemplo-filme" href="https://caiokant08.github.io/presentes/namorados/">Ver por dentro<span class="so-leitor"> o modelo Filme</span></a>
       </div>
-      <div class="modelo" data-modelo="album">
+      <div class="modelo" data-modelo="notinha">
         <label>
-          <input type="radio" name="modelo" value="Álbum">
-          <span class="capinha c-album" aria-hidden="true"><i data-quem>Bia</i><span><img src="exemplos/bia/fotos/07-escada.jpg" alt="" width="820" height="880"></span><em>Vira a página</em></span>
-          <b>Álbum</b><small>Calmo, com cara de álbum de família.</small>
+          <input type="radio" name="modelo" value="Notinha">
+          <span class="capinha"><img src="imagens/modelos/notinha.webp" alt="" width="585" height="1170"></span>
+          <b>Notinha</b><small>Engraçado, a amizade vira uma conta pra pagar.</small>
         </label>
-        <a data-vai="exemplo-album" href="teste.html?de=exemplo-album">Ver por dentro<span class="so-leitor"> o modelo Álbum</span></a>
+        <a data-vai="exemplo-notinha" href="https://caiokant08.github.io/presentes/amigo/">Ver por dentro<span class="so-leitor"> o modelo Notinha</span></a>
       </div>
       <label class="por-mim"><input type="radio" name="modelo" value="Escolham por mim"><span><b>Escolham por mim</b> A gente decide depois de ler a história.</span></label>
     </fieldset>
@@ -182,9 +182,25 @@
   </section>
 
   <section class="tela-p" id="t-carta" data-tela="carta" data-etapa="historia" aria-labelledby="h-carta" hidden>
-    <h1 id="h-carta" tabindex="-1">O que você queria dizer pra <span data-quem>essa pessoa</span> e nunca disse?</h1>
-    <p class="apoio" id="d-carta">Do seu jeito, sem caprichar. A gente organiza e você aprova.</p>
-    <div class="resposta" data-resposta="carta" data-opcional data-ideal="180" data-comecos="Eu nunca agradeci por|Você não sabe, mas|Eu lembro de você quando|Se não fosse você, eu|O dia em que você mais me ajudou foi|Eu devia ter dito isso antes:|O que eu mais admiro em você é|Tem uma coisa que eu guardo desde"></div>
+    <h1 id="h-carta" tabindex="-1">Quem escreve a carta?</h1>
+    <p class="apoio">Ela é a última coisa que <span data-quem>essa pessoa</span> abre no site.</p>
+    <fieldset class="autores" aria-describedby="e-quemCarta">
+      <legend class="so-leitor">Quem escreve a carta</legend>
+      <label><input type="radio" name="quemCarta" value="nos"><span><b>Escrevam por mim</b><small>Você conta do seu jeito, a gente escreve e você aprova.</small></span></label>
+      <label><input type="radio" name="quemCarta" value="cliente"><span><b>Quero escrever a minha</b><small>Entra no site do jeitinho que você escrever.</small></span></label>
+    </fieldset>
+    <p class="erro" id="e-quemCarta" hidden>Escolha quem escreve a carta.</p>
+    <div id="carta-nos" hidden>
+      <h2 class="sub-carta">O que você queria dizer pra <span data-quem>essa pessoa</span> e nunca disse?</h2>
+      <p class="apoio" id="d-carta">Sem caprichar. A gente organiza.</p>
+      <div class="resposta" data-resposta="carta" data-opcional data-ideal="180" data-comecos="Eu nunca agradeci por|Você não sabe, mas|Eu lembro de você quando|Se não fosse você, eu|O dia em que você mais me ajudou foi|Eu devia ter dito isso antes:|O que eu mais admiro em você é|Tem uma coisa que eu guardo desde"></div>
+    </div>
+    <div id="carta-minha" hidden>
+      <label class="sub-carta" for="cartaPronta">Sua carta pra <span data-quem>essa pessoa</span></label>
+      <textarea id="cartaPronta" name="cartaPronta" rows="14" maxlength="4000" aria-describedby="conta-carta e-cartaPronta"></textarea>
+      <p class="recado" id="conta-carta"></p>
+      <p class="erro" id="e-cartaPronta" hidden>Escreva a carta, ou escolha “Escrevam por mim”.</p>
+    </div>
   </section>
 
   <section class="tela-p larga" id="t-tom" data-tela="tom" data-etapa="historia" aria-labelledby="h-tom" hidden>
@@ -368,14 +384,14 @@
     <label class="aceite"><input type="checkbox" id="aceite" form="pedido" name="aceite" aria-describedby="e-aceite"><span>Posso usar essas fotos e aceito os <a data-vai="termos" href="termos.html" target="_blank">termos</a> e a <a data-vai="privacidade" href="privacidade.html" target="_blank">privacidade</a>.</span></label>
     <p class="erro" id="e-aceite" hidden>Marque para continuar.</p>
     <button class="botao comprar" type="submit" form="pedido" id="pagar">Pagar no Pix</button>
-    <p class="garante">Nada é impresso sem você aprovar a prévia. 7 dias para se arrepender. Suas fotos são apagadas 30 dias depois da entrega.</p>
+    <p class="garante">Nada é impresso sem você aprovar a prévia. 7 dias para se arrepender. Os arquivos que você mandou são apagados 30 dias depois da entrega.</p>
   </div>
 </aside>
 </main>
 
-<script src="config.js?v=12260044"></script>
-<script src="comum.js?v=12260044"></script>
-<script src="campos.js?v=12260044"></script>
-<script src="criar.js?v=12260044"></script>
+<script src="config.js?v=12311646"></script>
+<script src="comum.js?v=12311646"></script>
+<script src="campos.js?v=12311646"></script>
+<script src="criar.js?v=12311646"></script>
 </body>
 </html>

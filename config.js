@@ -5,11 +5,16 @@ window.CONFIG = {
   rascunho: true,
 
   // Preço em reais, sem R$. Falta confirmar com o custo da gráfica.
-  preco: 69.90,
+  preco: 79.90,
 
   // Preço que passa a valer depois do lançamento. É dele que sai o "você economiza".
   // Só deixe aqui um valor que você vai mesmo cobrar. Vazio (0): o desconto some do site.
   precoDepois: 89.90,
+
+  // Quantos pedidos saem pelo preço de lançamento. Aparece no topo e no preço.
+  // Tem que ser verdade: vendeu essa quantidade, troque o preco para o valor de depois.
+  // Com 0, a frase some.
+  vagasLancamento: 30,
 
   // Número com 55 + DDD, só dígitos. Vazio: os botões abrem a página de teste.
   whatsapp: '',
@@ -29,12 +34,12 @@ window.CONFIG = {
     termos: 'termos.html',
     privacidade: 'privacidade.html',
     'exemplo-fita': 'exemplos/bia/',
-    'exemplo-filme': '',
-    'exemplo-album': ''
+    'exemplo-filme': 'https://caiokant08.github.io/presentes/namorados/',
+    'exemplo-notinha': 'https://caiokant08.github.io/presentes/amigo/'
   },
 
   // Modelos que já existem de verdade. Com rascunho: false, só estes aparecem no pedido.
-  modelosProntos: ['fita'],
+  modelosProntos: ['fita', 'filme', 'notinha'],
 
   // Quantidade de fotos do pedido.
   fotos: { min: 6, max: 10 },

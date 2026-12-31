@@ -4,15 +4,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- ondas de áudio ---------- */
-  $$('[data-onda]').forEach(o => {
-    for (let i = 0; i < +o.dataset.onda; i++) {
-      const b = document.createElement('i');
-      b.style.setProperty('--h', Math.round(28 + 72 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6))) + '%');
-      o.append(b);
-    }
-  });
-
   /* ---------- avaliações ---------- */
   const lista = $('#depoimentos');
   const depoimento = a => {
@@ -26,13 +17,29 @@
     return f;
   };
   const avaliacoes = C.avaliacoes || [];
-  if (avaliacoes.length) lista.append(...avaliacoes.map(depoimento));
-  else if (C.rascunho) {
-    // sem depoimento inventado: só mostra onde a avaliação real vai entrar
-    const f = depoimento({ texto: 'Aqui entra o que o cliente escreveu, com as palavras dele.', nome: 'Nome', ocasiao: 'ocasião' });
-    f.classList.add('vazio');
-    lista.append(f);
-  } else lista.hidden = true;
+  // sem avaliação de verdade, a seção nem aparece
+  if (avaliacoes.length) { lista.append(...avaliacoes.map(depoimento)); $('#avaliacoes').hidden = false; }
+  else $('#avaliacoes').remove();
+
+  /* ---------- sites de exemplo ---------- */
+  const vitrine = $('#exemplos'), abas = $$('[role=tab]', vitrine);
+  const mostraSite = aba => {
+    const k = aba.dataset.exemplo;
+    vitrine.dataset.exemplo = k;
+    abas.forEach(a => { a.setAttribute('aria-selected', a === aba); a.tabIndex = a === aba ? 0 : -1; });
+    $$('[data-painel]', vitrine).forEach(p => { p.hidden = p.dataset.painel !== k; if (!p.hidden) p.scrollLeft = 0; });
+    $$('[data-do]', vitrine).forEach(l => { l.hidden = l.dataset.do !== k; });
+  };
+  abas.forEach((a, i) => {
+    a.addEventListener('click', () => mostraSite(a));
+    a.addEventListener('keydown', e => {
+      const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!p) return;
+      e.preventDefault();
+      const n = abas[(i + p + abas.length) % abas.length];
+      n.focus(); mostraSite(n);
+    });
+  });
 
   /* ---------- rodapé ---------- */
   if (C.responsavel) $('#responsavel').textContent = C.responsavel;
@@ -75,10 +82,10 @@
     if (C.rascunho) {
       const m = document.createElement('span');
       m.className = 'marcacao';
-      m.textContent = 'Foto de exemplo';
+      m.textContent = 'Falta a foto real';
       e.append(m);
-    } else if (/^(embalagem|avaliacoes)/.test(e.dataset.espaco)) {
-      e.hidden = true; // no ar, só aparece produto e cliente de verdade
+    } else if (/^avaliacoes/.test(e.dataset.espaco)) {
+      e.hidden = true; // no ar, só aparece cliente de verdade
     }
     return false;
   };
@@ -86,14 +93,12 @@
   Promise.all(espacos.map(preenche)).then(r => {
     if (!C.rascunho) {
       document.body.classList.add('limpo');
-      const temProva = avaliacoes.length || $('.mural .cheio');
-      if (!temProva) $('#avaliacoes').hidden = true;
       posiciona();
       return;
     }
     const imagens = r.filter(x => !x).length;
     const textos = [!temPreco && 'preço', !C.whatsapp && 'WhatsApp', !C.instagram && 'Instagram', !C.responsavel && 'responsável'].filter(Boolean);
-    $('#faltam').textContent = `Rascunho: faltam ${imagens} imagens${textos.length ? ' e ' + textos.length + ' dados' : ''}.`;
+    $('#faltam').textContent = `Rascunho: faltam ${imagens} fotos${textos.length ? ' e ' + textos.length + ' dados' : ''}.`;
     $('#rascunho').hidden = false;
     posiciona();
   });
@@ -105,61 +110,28 @@
     alternar.textContent = limpo ? 'Mostrar marcações' : 'Esconder marcações';
   });
 
-  /* ---------- demonstração ---------- */
-  const trilho = $('#trilho'), palco = $('#palco'), cartao = $('#cartao');
-  const visores = $$('.visor'), ULTIMO = 5;
-  let passo = 0, relogio;
-
-  const mostra = n => visores.forEach(v => {
-    const on = +v.dataset.tela === n;
-    v.classList.toggle('ativo', on);
-    v.inert = !on;
-  });
-  const vaiPara = n => {
-    if (n === passo) return;
-    const veioDoCartao = passo === 0 && n === 1 && !calmo;
-    passo = n;
-    palco.dataset.passo = n;
-    clearTimeout(relogio);
-    palco.classList.toggle('tocando', veioDoCartao);
-    if (veioDoCartao) relogio = setTimeout(() => { mostra(1); palco.classList.remove('tocando'); }, 1150);
-    else mostra(n);
-    $$('.partes button').forEach(b => +b.dataset.ir === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  /* ---------- cartão em 3D: a foto fica no lugar até a cena carregar (ou se ela não puder abrir) ---------- */
+  const abre = $('#topo'), encostar = $('#encostar');
+  const temCena = () => { try { const c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch { return false; } };
+  const ligaCena = async () => {
+    if (!temCena()) return;
+    try {
+      const { monta } = await import('./cena3d.js');
+      const cena = await monta($('#cena'), { calmo, aoAbrir: () => encostar.classList.remove('some'), aoFechar: () => encostar.classList.add('some') });
+      abre.classList.add('viva');
+      if (calmo) return;
+      encostar.hidden = false;
+      encostar.addEventListener('click', cena.encosta);
+      setTimeout(cena.encosta, 700);
+    } catch (e) { console.warn('A cena 3D não abriu, ficou a foto.', e); }
   };
-  mostra(0);
+  if (document.readyState === 'complete') ligaCena(); else addEventListener('load', ligaCena);
 
-  /* rolando, a demonstração anda uma tela por vez: um gesto forte não pula as do meio */
-  let alvo = 0, espera = null;
-  const anda = () => {
-    if (espera || travado || passo === alvo) return;
-    const saiu = passo === 0;
-    vaiPara(passo + Math.sign(alvo - passo));
-    espera = setTimeout(() => { espera = null; anda(); }, calmo ? 0 : saiu ? 1500 : 650);
-  };
-
-  const percurso = () => trilho.offsetHeight - palco.offsetHeight;
-  /* clicar numa aba vai direto: a rolagem não passa pelas telas do meio */
-  let travado = false, destrava;
-  const solto = () => { clearTimeout(destrava); if (travado) { travado = false; posiciona(); } };
-  const rolaAte = n => {
-    travado = true;
-    alvo = n;
-    clearTimeout(destrava);
-    destrava = setTimeout(solto, 1500);
-    vaiPara(n);
-    scrollTo({ top: trilho.offsetTop + percurso() * n / ULTIMO, behavior: calmo ? 'auto' : 'smooth' });
-  };
-  addEventListener('scrollend', solto);
-  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, solto, { passive: true }));
-  $$('[data-ir]').forEach(b => b.addEventListener('click', () => rolaAte(+b.dataset.ir)));
-  $('#encostar').addEventListener('click', () => rolaAte(1));
-
+  /* ---------- barra de comprar ---------- */
   const fixo = $('#fixo');
   function posiciona() {
-    const t = trilho.getBoundingClientRect(), p = percurso();
-    if (!travado && p > 0) { alvo = Math.max(0, Math.min(ULTIMO, Math.round(-t.top / p * ULTIMO))); anda(); }
     // some na oferta e daí para baixo: lá já existem o botão e o formulário
-    const visivel = t.bottom < innerHeight * .4 && $('#preco').getBoundingClientRect().top > innerHeight * .9;
+    const visivel = abre.getBoundingClientRect().bottom < innerHeight * .2 && $('#preco').getBoundingClientRect().top > innerHeight * .9;
     fixo.classList.toggle('visivel', visivel);
     fixo.inert = !visivel;
   }
@@ -172,45 +144,6 @@
   addEventListener('scroll', agenda, { passive: true });
   addEventListener('resize', agenda);
   posiciona();
-
-  /* cartão: toque ou clique encosta; no mouse também dá para arrastar */
-  let inicio = null, arrastou = false;
-  cartao.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button) return;
-    inicio = { x: e.clientX, y: e.clientY };
-    arrastou = false;
-    cartao.setPointerCapture(e.pointerId);
-  });
-  cartao.addEventListener('pointermove', e => {
-    if (!inicio) return;
-    const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
-    if (Math.hypot(dx, dy) > 6) arrastou = true;
-    if (!arrastou) return;
-    cartao.classList.add('arrastando');
-    cartao.style.setProperty('--dx', dx + 'px');
-    cartao.style.setProperty('--dy', Math.max(-70, dy) + 'px'); // não sobe mais que isso: o punho da foto acaba
-  });
-  const solta = () => {
-    if (!inicio) return;
-    inicio = null;
-    // conta como encostado quando a ponta do cartão entra no celular
-    const encostou = arrastou && cartao.getBoundingClientRect().left < $('#fone').getBoundingClientRect().right - 40;
-    cartao.classList.remove('arrastando');
-    cartao.style.removeProperty('--dx');
-    cartao.style.removeProperty('--dy');
-    if (encostou) rolaAte(1);
-  };
-  cartao.addEventListener('pointerup', solta);
-  cartao.addEventListener('pointercancel', solta);
-  cartao.addEventListener('click', () => { if (!arrastou) rolaAte(1); arrastou = false; });
-
-  /* quiz de exemplo: acertou, vai para a carta */
-  $$('.quiz button').forEach(b => b.addEventListener('click', () => {
-    const certa = 'certa' in b.dataset;
-    $('.quiz .print').src = `imagens/prints/${b.dataset.print}.webp`;
-    $('.quiz em').textContent = certa ? 'Isso. Coitado do moço das cadeiras.' : 'Não foi essa. Tenta outra.';
-    if (certa) setTimeout(() => { if (passo === 4) rolaAte(5); }, 1900);
-  }));
 
   /* ---------- dúvidas: abrir uma fecha a outra ---------- */
   // o name="duvidas" do HTML já faz isso; aqui cobre navegador antigo

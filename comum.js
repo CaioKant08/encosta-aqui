@@ -9,6 +9,10 @@ window.ENCOSTA = (() => {
   if (!temPromo) $$('[data-promo]').forEach(e => { e.hidden = true; });
   if (temPreco) $$('[data-preco]').forEach(e => { e.textContent = reais(valores[e.dataset.preco]); });
 
+  const vagas = temPromo ? +C.vagasLancamento || 0 : 0;
+  $$('[data-vagas]').forEach(e => { e.textContent = vagas; });
+  if (!vagas) $$('[data-com-vagas]').forEach(e => { e.hidden = true; });
+
   /* Enquanto o destino de verdade não existe, o botão abre a página de teste.
      Preencheu o config.js, o botão passa a abrir o lugar certo sozinho. */
   const destino = (chave, texto) => {
@@ -29,7 +33,7 @@ window.ENCOSTA = (() => {
     if (calmo.matches || !e.target.closest) return;
     const radio = e.target.matches('input[type=radio]');
     const alvo = radio ? e.target.nextElementSibling : e.target.closest('button,.botao,.ligacao,summary,input[type=checkbox]');
-    if (!alvo || alvo.closest('.mao,.quiz')) return;
+    if (!alvo || alvo.closest('[data-sem-pulo]')) return;
     alvo.animate({ scale: [.955, 1.02, 1], opacity: [.65, 1, 1] }, { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)' });
   }, true);
 

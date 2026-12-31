@@ -40,7 +40,11 @@
 
   const telas = $$('.tela-p').map(e => e.dataset.tela);
   const tela = n => $('#t-' + n);
-  const visiveis = () => telas.filter(t => t !== 'pronto');
+  // quem escreve a própria carta não passa pela tela do tom
+  const minhaCarta = () => campo('quemCarta').value === 'cliente';
+  const visiveis = () => telas.filter(t => t !== 'pronto' && !(t === 'tom' && minhaCarta()));
+  const antesDe = n => visiveis().filter(t => telas.indexOf(t) < telas.indexOf(n));
+  const depoisDe = n => telas.filter(t => t === 'pronto' || visiveis().includes(t)).find(t => telas.indexOf(t) > telas.indexOf(n));
   const quem = () => campo('nome').value.trim();
   const texto = n => (campo(n).value || '').trim();
   const iniciais = n => ($(`[data-resposta="${n}"][data-ideal]`)?.dataset.comecos || '').split('|').filter(Boolean);
@@ -424,15 +428,23 @@
     $('#recado-data').textContent = !campo('data').value || faltam() < 0 ? '' : apertado() ? `Está em cima: pedimos ${DIAS} dias. Pode preencher, e no fim a gente confirma se dá tempo.` : 'Dá tempo.';
     $('#com-musica').hidden = campo('quemMusica').value === 'nos';
     mostraCampos();
+    mostraCarta();
     Object.keys(FALAS).forEach(mede);
     desenhaCartao();
     rotulos();
     progresso();
   };
   const seguir = $('#seguir'), voltar = $('#voltar');
+  function mostraCarta() {
+    const v = campo('quemCarta').value;
+    $('#carta-nos').hidden = v !== 'nos'; $('#carta-minha').hidden = v !== 'cliente';
+    const t = texto('cartaPronta').length;
+    $('#conta-carta').textContent = t ? `${t} letras. Cabem até 4.000.` : 'Do tamanho que você quiser, até 4.000 letras.';
+    if (atual === 'carta') mostraLado();
+  }
   function rotulos() {
     const caixa = $(`[data-resposta="${atual}"][data-opcional]`);
-    seguir.textContent = doResumo ? 'Voltar ao resumo' : caixa && !temResposta(atual) ? 'Pular esta' : atual === 'voce' ? 'Ver o resumo' : 'Continuar';
+    seguir.textContent = doResumo ? 'Voltar ao resumo' : caixa && !temResposta(atual) && (atual !== 'carta' || campo('quemCarta').value === 'nos') ? 'Pular esta' : atual === 'voce' ? 'Ver o resumo' : 'Continuar';
   }
 
   /* ---------- salvar ---------- */
@@ -476,7 +488,8 @@
     modelo: () => [[campo('modelo').value, 'modelo', $('.modelo:not([hidden]) input')]],
     risada: () => [[temResposta('risada'), 'risada', campo('risada'), 'Escreva ou grave uma história. É dela que sai o quiz.']],
     mania: () => [[temResposta('mania'), 'mania', campo('mania'), 'Conte pelo menos uma mania, escrita ou gravada.']],
-    tom: () => [[campo('tom').value, 'tom', $('.tom input')]],
+    carta: () => [[campo('quemCarta').value, 'quemCarta', $('.autores input')], [!minhaCarta() || texto('cartaPronta'), 'cartaPronta', campo('cartaPronta')]],
+    tom: () => [[minhaCarta() || campo('tom').value, 'tom', $('.tom input')]],
     limites: () => [[texto('limites'), 'limites', campo('limites'), 'Se pode tudo, toque em “Nada, pode tudo”.']],
     fotos: () => [[fotos.length >= FOTOS.min, 'fotos', $('#arquivos'), `Faltam fotos: são pelo menos ${FOTOS.min}.`]],
     musica: () => [[campo('quemMusica').value === 'nos' || texto('musica'), 'musica', campo('musica')]],
@@ -507,8 +520,7 @@
       ['risada', 'A história', falado('risada')],
       ['mania', 'O que só essa pessoa faz', falado('mania')],
       ['objeto', 'O que lembra', falado('objeto')],
-      ['carta', 'O que você nunca disse', falado('carta')],
-      ['tom', 'Tom da carta', campo('tom').value],
+      ...minhaCarta() ? [['carta', 'Sua carta', texto('cartaPronta')]] : [['carta', 'O que você nunca disse', falado('carta')], ['tom', 'Tom da carta', campo('tom').value]],
       ['limites', 'Não pode aparecer', texto('limites')],
       ['fotos', 'Fotos', fotos.length ? [`${fotos.length} fotos`, ...fotos.map((f, i) => f.texto?.trim() && `Foto ${i + 1}: ${f.texto.trim()}`).filter(Boolean)].join('\n') : ''],
       ['musica', 'Música', campo('quemMusica').value === 'nos' ? 'Escolham por mim' : texto('musica')],
@@ -528,10 +540,10 @@
     $('#leva').replaceChildren(...[
       `Cartão impresso com a foto e o nome de ${n}`,
       'Aproximação e QR code',
-      `Site só sobre ${n}${['Fita', 'Filme', 'Álbum'].includes(campo('modelo').value) ? `, modelo ${campo('modelo').value}` : ''}`,
+      `Site só sobre ${n}${['Fita', 'Filme', 'Notinha'].includes(campo('modelo').value) ? `, modelo ${campo('modelo').value}` : ''}`,
       `${fotos.length} fotos e a música de vocês`,
       'Quiz e brincadeira feitos da história',
-      `Carta ${tom || 'escrita com o que você contou'}`,
+      minhaCarta() ? 'A sua carta, como você escreveu' : `Carta ${tom || 'escrita com o que você contou'}`,
       'Prévia e uma rodada de ajustes',
       '6 meses no ar'
     ].map(t => cria('li', { textContent: t })));
@@ -546,14 +558,15 @@
   const media = (...l) => l.filter(Boolean).length / l.length;
   const metadeDa = {
     quem: () => media(quem(), campo('relacao').value, desde().ok), ocasiao: () => media(campo('ocasiao').value, campo('data').value),
+    carta: () => minhaCarta() ? media(1, texto('cartaPronta')) : campo('quemCarta').value ? .3 + .7 * rende('carta') : 0,
     modelo: () => media(campo('modelo').value), tom: () => media(campo('tom').value), limites: () => media(texto('limites')),
     fotos: () => Math.min(1, fotos.length / FOTOS.min), musica: () => media(campo('quemMusica').value === 'nos' || texto('musica')),
     voce: () => media(texto('assina'), digitos('zap').length > 9, digitos('cep').length === 8)
   };
   function progresso() {
     const lista = visiveis(), final = atual === 'pronto' || alcance >= telas.indexOf('resumo');
-    const chegou = lista[Math.min(alcance, lista.length - 1)];
-    const antes = lista.slice(0, alcance).reduce((s, t) => s + (PESO[t] || 0), 0);
+    const chegou = lista.find(t => telas.indexOf(t) >= alcance) || lista[lista.length - 1];
+    const antes = lista.filter(t => telas.indexOf(t) < alcance).reduce((s, t) => s + (PESO[t] || 0), 0);
     const p = final ? 100 : Math.max(4, Math.round(antes + (PESO[chegou] || 0) * .9 * (metadeDa[chegou] || (() => rende(chegou)))()));
     $('#linha').style.setProperty('--feito', p / 100);
     $('#etapa-atual').textContent = atual === 'pronto' ? 'Tudo pronto' : final ? 'Falta só conferir' : p >= 80 ? `Quase lá, ${p}%` : `${p}% pronto`;
@@ -562,6 +575,10 @@
   /* ---------- andar entre as telas ---------- */
 
   const LADO = { risada: 'risada', mania: 'mania', objeto: 'objeto', carta: 'carta', resumo: 'resumo' };
+  function mostraLado() {
+    const lado = atual === 'carta' && campo('quemCarta').value !== 'nos' ? 'cartao' : LADO[atual] || 'cartao';
+    $$('[data-lado]').forEach(e => { e.hidden = e.dataset.lado !== lado; });
+  }
   const mostra = (n, foco = true) => {
     const indo = telas.indexOf(n) >= telas.indexOf(atual);
     if (n !== atual) { gravando?.para(false); Object.values(audios).forEach(a => a.para?.()); }
@@ -571,15 +588,14 @@
     telas.forEach(t => { tela(t).hidden = t !== n; });
     document.body.dataset.em = n;
     document.body.dataset.rumo = indo ? 'ida' : 'volta';
-    const lado = LADO[n] || 'cartao';
-    $$('[data-lado]').forEach(e => { e.hidden = e.dataset.lado !== lado; });
+    mostraLado();
     $('#lado').hidden = tela(n).classList.contains('larga');
     $('#barra').hidden = final || n === 'resumo';
     voltar.hidden = i === 0 || doResumo;
     $('#linha').classList.toggle('laco', final);
     $$('.etapas button').forEach(b => {
       const primeira = lista.find(t => tela(t).dataset.etapa === b.dataset.etapa);
-      b.disabled = final || lista.indexOf(primeira) > alcance;
+      b.disabled = final || telas.indexOf(primeira) > alcance;
       b.dataset.etapa === etapa ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
     });
     if (n === 'resumo') { doResumo = false; montaResumo(); }
@@ -592,10 +608,11 @@
   };
   const vai = n => { if (location.hash === '#' + n) mostra(n); else location.hash = n; };
   // primeira tela ainda incompleta antes do destino
-  const barreira = n => visiveis().slice(0, telas.indexOf(n)).find(t => falhas(t).length);
+  const barreira = n => antesDe(n).find(t => falhas(t).length);
   const pelaHash = foco => {
     const n = location.hash.slice(1);
     if (!telas.includes(n)) { mostra('quem', foco); return; }
+    if (n === 'tom' && minhaCarta()) { history.replaceState(null, '', '#carta'); mostra('carta', foco); return; }
     const antes = n === 'pronto' ? barreira('resumo') : barreira(n);
     if (antes && antes !== n) { history.replaceState(null, '', '#' + antes); mostra(antes, foco); return; }
     mostra(n, foco);
@@ -620,10 +637,10 @@
       return;
     }
     if (!confere(atual)) return;
-    vai(doResumo ? 'resumo' : telas[telas.indexOf(atual) + 1]);
+    vai(doResumo ? 'resumo' : depoisDe(atual));
     salva();
   });
-  voltar.addEventListener('click', () => vai(telas[telas.indexOf(atual) - 1]));
+  voltar.addEventListener('click', () => vai(antesDe(atual).pop()));
   $$('.etapas button').forEach(b => b.addEventListener('click', () => { doResumo = false; vai(visiveis().find(t => tela(t).dataset.etapa === b.dataset.etapa)); }));
 
   /* ---------- digitação ---------- */
@@ -668,7 +685,7 @@
       mania: 'Para no meio da frase pra ver quem entrou. Começa a rir antes de contar a piada. Tem uma gaveta cheia de cachecol e só usa um. Pede o café e come só o chantilly.',
       objeto: 'O café onde a gente se conheceu, num sábado às quatro e vinte. Foram dez minutos olhando pro celular e quatro horas conversando, até o moço subir as cadeiras nas mesas.',
       carta: 'Um dia eu cheguei na casa dela sem conseguir falar. Passei duas vezes na frente antes de tocar a campainha. Ela não perguntou nada, só fez café e sentou na escada comigo. Eu nunca agradeci.',
-      tom: 'Meio a meio', limites: 'Por que eu estava chorando no dia da escada.', 
+      quemCarta: 'nos', tom: 'Meio a meio', limites: 'Por que eu estava chorando no dia da escada.', 
       quemMusica: 'cliente', musica: 'Sweet You, Loyalty Freak Music', porque: 'Tocou no carro, no dia da carona. Ela pediu pra aumentar.',
       assina: 'Lu', zap: '(27) 90000-0000', cep: '29000-000'
     });
