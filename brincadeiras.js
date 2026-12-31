@@ -56,6 +56,7 @@
     if (aba.dataset.jogo === atual) return;
     JOGOS[atual].sai?.();
     atual = secao.dataset.jogo = aba.dataset.jogo;
+    $('#frase').textContent = $('b', aba).textContent;
     abas.forEach(a => {
       const on = a === aba;
       a.setAttribute('aria-selected', on);

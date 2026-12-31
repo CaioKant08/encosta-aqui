@@ -116,7 +116,7 @@
   const ligaCena = async () => {
     if (!temCena()) return;
     try {
-      const { monta } = await import('./cena3d.js');
+      const { monta } = await import('./cena3d.js?v=12311657');
       const cena = await monta($('#cena'), { calmo, aoAbrir: () => encostar.classList.remove('some'), aoFechar: () => encostar.classList.add('some') });
       abre.classList.add('viva');
       if (calmo) return;
